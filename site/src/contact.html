@@ -1,0 +1,46 @@
+{form-style}
+<main id="main">
+<div class="top">
+ <div class="intro stb-wallpaper__quiet">
+  <h1 class="stb-headline">Say hello</h1>
+  <p class="stb-lead">Got a question, a correction or an article idea? Tell us. A real person reads every message.</p>
+ </div>
+ <img src="blackberry-dress-peek.svg" alt="" width="280" height="318">
+</div>
+<div class="cols">
+ <div>
+ <form class="stb-card pad" id="form" novalidate>
+  {draft}
+  <fieldset class="ask" id="about" aria-describedby="about-bad"><legend>What’s this about?</legend>
+   <div class="years"><label><input type="radio" name="about" id="a1" value="question">A question</label><label><input type="radio" name="about" id="a2" value="broken">Something on the site is wrong or broken</label><label><input type="radio" name="about" id="a3" value="idea">An article idea</label><label><input type="radio" name="about" id="a4" value="remove">Please remove something I sent</label><label><input type="radio" name="about" id="a5" value="press">Press or working together</label><label><input type="radio" name="about" id="a6" value="other">Something else</label></div>
+   <p id="remove-help" hidden>Please include the code you got when you sent your answer. It looks like ABCD-2346.</p>
+   <p class="bad" id="about-bad" hidden>Pick one. “Something else” counts.</p></fieldset>
+  <div class="ask"><label class="q" for="message">What’s on your mind?</label>
+   <p id="message-help">Please leave out other people’s full names and private details.</p>
+   <textarea id="message" maxlength="2000" rows="6" aria-describedby="message-help message-bad"></textarea>
+   <p class="small" id="left">Up to 2,000 characters</p>
+   <p class="bad" id="message-bad" hidden>Tell us what’s on your mind first.</p></div>
+  <div class="ask"><label class="q" for="name">What should we call you?</label>
+   <p id="name-help">Optional. A first name or nickname is plenty.</p>
+   <input class="line" id="name" type="text" maxlength="80" autocomplete="nickname" aria-describedby="name-help"></div>
+  <div class="ask"><label class="q" for="email">Where can we write back?</label>
+   <p id="email-help">Optional. Leave your email only if you want a reply. We’ll only use it to write back.</p>
+   <input class="line" id="email" type="email" maxlength="200" autocomplete="email" aria-describedby="email-help email-bad">
+   <p class="bad" id="email-bad" hidden>That doesn’t look like an email address. Fix it, or leave this blank.</p></div>
+  <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" type="text" tabindex="-1" autocomplete="off"></div>
+  <div class="ask"><div><button class="stb-button" type="submit" id="send">Send my message</button></div>
+   <p class="bad" id="send-bad" role="alert"></p>
+   <p class="small"><a href="{privacy}#messages">What we do with your message</a></p></div>
+ </form>
+ <section class="stb-card pad" id="done" hidden><h2 class="h2" id="done-title" tabindex="-1">Got it, thank you!</h2>
+  <p>If you left an email, we’ll write back when we can.</p></section>
+ </div>
+ <div class="side">
+  <section class="stb-card pad olive" aria-labelledby="mail"><h2 class="h2" id="mail">Rather send an email?</h2>
+   <p>Write to {email}. That works too.</p></section>
+  <section class="stb-card pad" aria-labelledby="why"><h2 class="h2" id="why">Here to tell us why you’re single?</h2>
+   <p>That has its own page, with no name or email needed.</p>
+   <div><a class="stb-button stb-button--outline" href="{tell-us-why}">Tell us why</a></div></section>
+ </div>
+</div>
+</main>

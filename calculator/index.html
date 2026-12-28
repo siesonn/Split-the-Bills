@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Singles tax calculator</title>
+<meta name="claude:search" content="A playful calculator that shows what it costs to run a home on one income. You type in everyday bills and debt, see your singles tax for the year, and pick what that money could have done. A second part compares your pay with others in your ZIP code, and your haircut and upkeep with the US average, and it all ends in one receipt. Pink 1950s kitchen look with a housewife holding a long bill.">
+<link rel="stylesheet" href="system.css">
+<style>
+@font-face{font-family:"Spicy Rice";src:url(fonts/SpicyRice-Regular.ttf);font-display:swap}
+@font-face{font-family:Sniglet;src:url(fonts/Sniglet-Regular.ttf);font-display:swap}
+:root{color-scheme:light;--pink:#FFC4EB;--blush:#FFE4FA;--olive:#ABC798;--white:#FFF;--blackberry:#502F4C;--blackberry-deep:#361E33;--raspberry:#A3164A;
+--font-display:"Spicy Rice",Rockwell,serif;--font-text:Sniglet,"Trebuchet MS",sans-serif;
+--space-1:8px;--space-2:12px;--space-3:16px;--space-4:24px;--space-5:32px;--space-6:56px;--radius-field:8px;--radius-card:14px}
+*{min-width:0}
+html{scroll-padding-bottom:84px}
+body{margin:0;overflow-x:clip}
+.wrap{max-width:1188px;margin:0 auto;padding:var(--space-3) var(--space-4) var(--space-6)}
+.top{display:grid;gap:var(--space-5);margin-top:var(--space-4)}
+.intro{display:grid;gap:var(--space-3)}
+.woman{display:block;width:248px;height:300px;margin:var(--space-3) auto 0}
+.pad{padding:var(--space-4)}
+h2,h3{margin:0;font:400 28px/1.15 var(--font-display);text-wrap:balance}
+p{margin:0}
+form{display:grid;gap:var(--space-3)}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:var(--space-3)}
+legend{font:400 28px/1.15 var(--font-display);padding:0 0 var(--space-1)}
+fieldset+fieldset{margin-top:var(--space-3)}
+.check{display:flex;align-items:center;gap:var(--space-2);min-height:44px;font-size:18px;cursor:pointer}
+.check input{width:26px;height:26px;flex:none;accent-color:var(--blackberry);margin:0}
+.answer{margin-top:var(--space-4);overflow:hidden}
+.stb-split>div{gap:var(--space-1)}
+.sum{display:grid;gap:var(--space-2);justify-items:start}
+.strip{position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 var(--space-3);margin:0 calc(-1*var(--space-4)) calc(-1*var(--space-4));padding:var(--space-3) var(--space-4);background:var(--blackberry);color:var(--white)!important;border-radius:0 0 var(--radius-card) var(--radius-card);font-size:19px}
+section{margin-top:var(--space-6)}
+.picks{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-3) 0}
+.dream{background:var(--blush);border-radius:var(--radius-card);padding:var(--space-4);min-height:150px}
+.dream strong{display:block;font:400 clamp(32px,9vw,44px)/1.15 var(--font-display);margin-bottom:var(--space-1)}
+.hint{grid-column:1/-1;margin:0}
+.lean{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:0 var(--space-5)}
+.lean h2{font-size:clamp(32px,4vw,44px)}
+.lean .stb-wallpaper__quiet{flex:1 1 340px;padding-bottom:var(--space-4)}
+.lean img{display:block;width:220px;height:250px;margin:0 auto}
+.lean+*{margin-top:0}
+[hidden]{display:none!important}
+.play{position:relative;z-index:1;display:grid;gap:var(--space-4);align-content:start}
+.pair{display:grid;gap:var(--space-4);margin-top:var(--space-4)}
+.band{margin-top:var(--space-4)}
+.ask{display:grid;gap:var(--space-3);align-content:start}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--blackberry);cursor:pointer}
+.slide{display:grid;font-size:19px}
+.bars{display:grid;gap:var(--space-2);align-content:start}
+.bar span{display:flex;justify-content:space-between;gap:var(--space-2)}
+.bar i{display:block;height:26px;min-width:6px;margin-top:4px;border:2px solid var(--blackberry);border-radius:var(--radius-field);background:var(--olive)}
+.bar.men i{background:var(--blush)}.bar.you i{background:var(--blackberry)}
+.say{font:400 28px/1.2 var(--font-display);text-wrap:balance}
+.close{display:grid;gap:var(--space-4)}
+.close h2,.close .stb-total{line-height:1.1}
+.receipt{padding:var(--space-4) var(--space-4) 44px;background:var(--white);display:grid;gap:var(--space-3);align-content:start;--z:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/24px 100%;-webkit-mask:var(--z);mask:var(--z)}
+.receipt dl{margin:0;display:grid}
+.receipt dl div{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-3);padding:var(--space-2) 0;border-bottom:2px dashed var(--blackberry)}
+.receipt dd{flex:none;margin:0;font:400 26px/1.15 var(--font-display)}
+.means{display:grid;gap:var(--space-3);margin:0;padding:0;list-style:none}
+.means b{display:block;font:400 28px/1.2 var(--font-display)}
+details{margin-top:var(--space-4)}
+summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer;font-size:19px;text-decoration:underline}
+details ul{margin:0;padding-left:22px;display:grid;gap:var(--space-2);max-width:42em}
+.sources a{overflow-wrap:anywhere}
+@media(max-width:359px){.stb-field{grid-template-columns:1fr}}
+@media(min-width:860px){
+ .top{grid-template-columns:1fr minmax(0,540px);gap:var(--space-6);align-items:start}
+ .woman{width:380px;height:461px;margin-top:var(--space-4)}
+ .left{position:sticky;top:var(--space-4)}
+ .strip{display:none}
+ .pay,.pair{grid-template-columns:1fr 1fr}
+ .pay{gap:var(--space-5) var(--space-6)}
+ .pay h3{grid-column:1/-1}
+ .close{grid-template-columns:1fr minmax(0,620px);gap:var(--space-6);align-items:center}
+ .receipt{padding:var(--space-5) var(--space-5) 52px}
+ .band{display:grid;grid-template-columns:1fr 2fr;gap:var(--space-5);align-items:center}
+ .lean img{margin:0 var(--space-5) 0 0}
+ .pad{padding:var(--space-5)}
+}
+</style></head>
+<body><div class="stb stb-wallpaper"><div class="wrap">
+<header class="stb-header"><div class="stb-logo"><a href="#">Split the Bills</a></div></header>
+<main>
+<div class="top">
+ <div class="left">
+  <div class="intro stb-wallpaper__quiet">
+   <h1 class="stb-headline">Keeping house costs more for one</h1>
+   <p class="stb-lead">Put in your bills. Guesses are fine, nobody’s checking. We’ll show you your singles tax: what you pay because there’s nobody to split it with.</p>
+  </div>
+  <img class="woman" src="white-dress-bill.svg" alt="">
+ </div>
+ <div>
+  <form class="stb-card pad" id="bills" data-sound="key" novalidate>
+   <p class="stb-note">These are example numbers. Swap in your own, and use 0 for anything you don’t pay.</p>
+   <fieldset id="home"><legend>The house, each month</legend></fieldset>
+   <fieldset id="rest"><legend>The rest of life</legend></fieldset>
+   <fieldset id="owe"><legend>What you owe, each month</legend></fieldset>
+   <a class="strip" href="#answer" data-sound="till"><span>Singles tax so far</span><span id="strip-total"></span></a>
+  </form>
+  <div class="stb-card answer" id="answer">
+   <div class="stb-split">
+    <div><span>Your share each month, if you split</span><span class="stb-amount" id="share"></span></div>
+    <div><span>The rest, also you</span><span class="stb-amount" id="extra"></span></div>
+   </div>
+   <div class="pad sum">
+    <div aria-live="polite" aria-atomic="true"><div>Your singles tax each year</div><div class="stb-total" id="total"></div></div>
+    <p id="carry"></p>
+    <button class="stb-button" id="copy" type="button" data-sound="till">Copy my result</button>
+    <p class="stb-note" id="copied" role="status"></p>
+   </div>
+  </div>
+ </div>
+</div>
+
+<section class="stb-card pad" aria-labelledby="dream-title">
+ <h2 id="dream-title">Now imagine that money was yours to play with</h2>
+ <div class="picks" id="picks" data-sound="till" role="group" aria-label="Pick a daydream"></div>
+ <div class="slide" id="years-row" hidden><label for="years">Years until you retire: <output id="years-out" for="years">20</output></label><input type="range" id="years" min="5" max="40" step="1" value="20"></div>
+ <div class="dream" id="dream" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="woman-title">
+ <div class="lean"><div class="stb-wallpaper__quiet"><h2 id="woman-title">And that’s before the cost of being a woman</h2>
+ <p class="stb-lead" style="margin-top:12px">This isn’t part of your singles tax. It’s extra, and we’ll add it all up on your receipt at the end.</p></div>
+ <img src="green-dress-peek.svg" alt=""></div>
+ <div class="stb-card pad play pay">
+  <h3>The paycheck</h3>
+  <div class="ask">
+   <div class="stb-field"><label for="zip">Your ZIP code</label><span class="stb-field__box"><input id="zip" data-sound="key" inputmode="numeric" autocomplete="off" maxlength="5"></span><p class="stb-field__error" id="zip-error" hidden></p></div>
+   <div class="stb-field"><label for="pay">Your pay each year, before taxes</label><span class="stb-field__box"><span aria-hidden="true">$</span><input id="pay" data-sound="key" inputmode="decimal" autocomplete="off" maxlength="12" value="50000"></span><p class="stb-field__error" id="pay-error" hidden></p></div>
+   <input type="range" id="pay-slider" aria-label="Your pay each year" min="0" max="200000" step="1000" value="50000">
+   <p class="stb-note">Your ZIP code and pay stay on this page.</p>
+  </div>
+  <div class="ask"><div class="bars" id="pay-bars"></div><div aria-live="polite" class="ask"><p class="say" id="pay-say"></p><p id="pay-gap"></p></div></div>
+ </div>
+ <div class="pair">
+  <div class="stb-card pad play">
+   <h3>The haircut</h3>
+   <div class="ask">
+    <div class="stb-field"><label for="cut">Your last haircut</label><span class="stb-field__box"><span aria-hidden="true">$</span><input id="cut" data-sound="key" inputmode="decimal" autocomplete="off" maxlength="12" value="75"></span><p class="stb-field__error" id="cut-error" hidden></p></div>
+    <div class="slide"><label for="cuts">Haircuts a year: <output id="cuts-out" for="cuts">4</output></label><input type="range" id="cuts" min="1" max="12" step="1" value="4"></div>
+   </div>
+   <div class="bars" id="cut-bars"></div><p class="say" id="cut-say" aria-live="polite"></p>
+   <p class="stb-note">US averages for a standard cut in 2023.</p>
+  </div>
+  <div class="stb-card pad play">
+   <h3>The upkeep</h3>
+   <div class="ask">
+    <div class="stb-field"><label for="care">Makeup, skin, nails and hair color, each month</label><span class="stb-field__box"><span aria-hidden="true">$</span><input id="care" data-sound="key" inputmode="decimal" autocomplete="off" maxlength="12" value="60"></span><p class="stb-field__error" id="care-error" hidden></p></div>
+   </div>
+   <div class="bars" id="care-bars"></div><p class="say" id="care-say" aria-live="polite"></p>
+   <p class="stb-note">Your haircuts are added in, because the averages include them. These are US averages for people who live alone, 2023 and 2024. Clothes and shoes are closer: $1,150 for women and $1,011 for men.</p>
+  </div>
+ </div>
+ <div class="stb-card pad band"><h3>So is the pink razor a rip-off?</h3><p>Not always. With the same main ingredients, women’s products cost about 2% less. But the deodorant and body wash sold to women are often different products, and those do cost more.</p></div>
+</section>
+
+<section class="close" aria-labelledby="receipt-title">
+ <img class="woman" src="blackberry-dress-bill.svg" alt="">
+ <div>
+  <div class="receipt">
+   <h2 id="receipt-title">Your receipt</h2>
+   <p>What it costs you each year to be single and a woman.</p>
+   <dl>
+    <div><dt>Your singles tax</dt><dd id="r-single"></dd></div>
+    <div><dt>Haircuts, next to the average man’s</dt><dd id="r-cut"></dd></div>
+    <div><dt>The rest of your upkeep, next to a single man’s</dt><dd id="r-care"></dd></div>
+   </dl>
+   <div><div>Total extra each year</div><div class="stb-total" id="r-total"></div></div>
+   <ul class="means" id="means"></ul>
+   <p class="stb-note" id="r-example"></p>
+   <p class="say">You’re not bad with money. You’re running a two-person house on one paycheck.</p>
+   <p>Next time a couple wants to split the cabin two ways, send them this.</p>
+   <div><button class="stb-button" id="copy-receipt" type="button" data-sound="till">Copy my receipt</button></div>
+   <p class="stb-note" id="receipt-copied" role="status"></p>
+  </div>
+ </div>
+</section>
+
+<section class="stb-card pad" aria-labelledby="math-title">
+ <h2 id="math-title">How we did the math</h2>
+ <p style="margin-top:12px;max-width:40em">We picture one more person in the same home. It could be a partner, a sister or a roommate who does dishes. Not every bill drops by half, so we don’t pretend it does.</p>
+ <details><summary>What we count for each bill</summary><ul>
+  <li><b>Rent or mortgage, internet and streaming, home insurance:</b> half. Same home, same Wi-Fi. Real policies and plans vary.</li>
+  <li><b>Electric, gas and water:</b> 20%. Two people use more than one. In 2022, two-person homes paid about 21% less per person than people living alone.</li>
+  <li><b>Groceries:</b> 8%. You’d still each eat. The USDA’s food plans suggest it costs one person about 9% more to eat alone than as half of a pair, so pairing up saves about 8%.</li>
+  <li><b>Cell phone:</b> 12%. You’d each still need a phone, but sharing a plan helps. In 2022, two-person homes paid about 12% less per person for phones than people living alone.</li>
+  <li><b>Vacations:</b> 15%. You’d split the room, but not the flight or the dinners. Lodging was about 30% of what US households spent on travel in 2019, and half of that is 15%.</li>
+  <li><b>Car:</b> nothing, because two people usually have two cars. If you’d share one, tick the box and we’ll count half.</li>
+  <li><b>Credit cards, student loans and other debt:</b> nothing. It’s yours either way, so it’s in your bills but not in your singles tax.</li>
+  <li><b>Retirement daydream:</b> the growth line assumes 5% a year, added monthly. Nobody can promise that, and prices will rise too.</li>
+  <li><b>Your receipt:</b> your singles tax, plus what you spend on haircuts and upkeep beyond the US average for men. If you spend less, we count $0. The pay gap isn’t added, because it compares groups of people and not you. Weeks, dates and raises use your pay before taxes.</li>
+  <li><b>Left out:</b> taxes and health insurance. They don’t split neatly.</li>
+ </ul></details>
+ <details class="sources"><summary>Where the numbers come from</summary><ul>
+  <li><a href="https://api.census.gov/data/2024/acs/acs5/groups/B20017.html">US Census Bureau, American Community Survey, 2020 to 2024, table B20017</a> (pay by ZIP code). It’s the middle pay of women and men who live there and work full time all year, in every kind of job, so it isn’t two people doing the same work. Rounded to the nearest $100. We leave out ZIP codes where too few people were surveyed.</li>
+  <li><a href="https://krdo.com/news/2024/07/27/why-do-womens-haircuts-cost-more-than-mens/">CNN, using Square sales data for 2023</a> (haircuts). Some of the gap is time and length.</li>
+  <li>US Bureau of Labor Statistics, 2023 to 2024: <a href="https://www.bls.gov/cex/tables/cross-tab/mean/cu-singles-by-age-single-females-2023-2024.xlsx">single women</a> and <a href="https://www.bls.gov/cex/tables/cross-tab/mean/cu-singles-by-age-single-males-2023-2024.xlsx">single men</a> (upkeep and clothes). This is what people spent, not the price of the same item. The women were older on average, 60 against 52.</li>
+  <li><a href="https://www.chicagobooth.edu/review/are-women-charged-pink-tax-personal-care-products">Chicago Booth Review, 2022</a> (products with the same ingredients, 2015 to 2018)</li>
+  <li><a href="https://barbercosmo.ca.gov/consumers/gender_policy.pdf">California</a> and <a href="https://dos.ny.gov/news/former-governor-cuomo-reminds-new-yorkers-pink-tax-ban-goes-effect-today">New York</a> pricing rules. Both allow a higher price for more time or work.</li>
+  <li><a href="https://www.bls.gov/cex/tables/calendar-year/mean-item-share-average-standard-error/cu-size-2022.pdf">US Bureau of Labor Statistics, 2022</a> (utilities and phones by household size)</li>
+  <li><a href="https://www.bls.gov/opub/ted/2022/consumer-expenditures-on-travel-declined-sharply-from-2019-to-2020.htm">US Bureau of Labor Statistics, 2019</a> (vacations)</li>
+  <li><a href="https://fns-prod.azureedge.us/sites/default/files/resource-files/cnpp-costfood-3levels-may2026.pdf">USDA food plans, May 2026</a> (groceries)</li>
+ </ul></details>
+ <p class="stb-note" style="margin-top:16px">This is for fun, not financial advice. What you type isn’t sent to us.</p>
+</section>
+</main></div></div>
+<script src="system.js"></script>
+<script>SplitTheBills.logo(document.querySelector('.stb-logo'));</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+// share = the part of the bill that goes away when one more person splits it. per = payments a year.
+const BILLS=[
+ {id:'rent',g:'home',label:'Rent or mortgage',v:1500,share:.5,per:12},
+ {id:'utilities',g:'home',label:'Electric, gas and water',v:160,share:.2,per:12},
+ {id:'internet',g:'home',label:'Internet and streaming',v:90,share:.5,per:12},
+ {id:'home-insurance',g:'home',label:'Home or renters insurance',v:25,share:.5,per:12},
+ {id:'groceries',g:'rest',label:'Groceries, each month',v:350,share:.08,per:12},
+ {id:'cell',g:'rest',label:'Cell phone, each month',v:70,share:.12,per:12},
+ {id:'car',g:'rest',label:'Car, gas and car insurance, each month',v:450,share:0,per:12},
+ {id:'vacations',g:'rest',label:'Vacations and getaways, each year',v:1200,share:.15,per:1,hint:'Can’t afford one? Put 0. You’re in good company.'},
+ {id:'debt',g:'owe',label:'Credit cards and other debt',v:120,share:0,per:12},
+ {id:'loans',g:'owe',label:'Student loans',v:200,share:0,per:12,hint:'Debt doesn’t split, so it won’t raise your singles tax. It still comes out of the same paycheck.'}];
+for(const b of BILLS){
+ $(b.g).insertAdjacentHTML('beforeend',`<div class="stb-field"><label for="${b.id}">${b.label}</label><span class="stb-field__box"><span aria-hidden="true">$</span><input id="${b.id}" inputmode="decimal" autocomplete="off" maxlength="12" value="${b.v}"></span><p class="stb-field__error" id="${b.id}-error" hidden></p>${b.hint?`<p class="stb-note hint">${b.hint}</p>`:''}</div>`);
+ if(b.id==='car')$(b.g).insertAdjacentHTML('beforeend','<label class="check" for="share-car"><input type="checkbox" id="share-car">We’d share one car</label>');
+}
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const read=id=>{ // blank counts as 0; anything that isn't a plain amount is an error and counts as 0
+ const raw=$(id).value.trim().replace(/^\$/,''),form=raw===''||/^(\d+|\d{1,3}(,\d{3})+)?(\.\d*)?$/.test(raw)&&/\d/.test(raw);
+ const n=form?Number(raw.replace(/,/g,'')):0,ok=form&&n<1e6;
+ const e=$(id+'-error');e.hidden=ok;e.textContent=form?'That’s a big one. Use a number under 1,000,000.':'Use numbers only, like 120.';
+ if(ok){$(id).removeAttribute('aria-invalid');$(id).removeAttribute('aria-describedby')}
+ else{$(id).setAttribute('aria-invalid','true');$(id).setAttribute('aria-describedby',e.id)}
+ return ok?n:0};
+let now={};
+const DREAMS=[
+ ['Move somewhere nicer',n=>[usd(n.rent+n.month)+' a month for a home',n.rent?`You pay ${usd(n.rent)} now. Picture a dishwasher, a balcony, and a bedroom door that isn’t also the kitchen door.`:'Picture a dishwasher, a balcony and a closet you can stand in.']],
+ ['Go on vacation',n=>[usd(n.year)+' a year for getaways',n.trips?`You spend ${usd(n.trips)} now. Take the bed by the window. Take both beds.`:'You’re at $0 now, and maybe this is why. Take the bed by the window. Take both beds.']],
+ ['Pay off debt',n=>n.debt?[usd(n.month)+' more every month',`You pay ${usd(n.debt)} now. That would make it ${usd(n.debt+n.month)}, and a much shorter goodbye.`]:['No debt? Look at you.',`That’s ${usd(n.month)} a month for a rainy day instead.`]],
+ ['Save for retirement',n=>{const y=+$('years').value,m=y*12,g=.05/12;return[usd(n.month*m)+' put away',`That’s ${usd(n.month)} a month for ${y} years. If it grew 5% a year, it would be about ${usd(Math.round(n.month*((1+g)**m-1)/g/1000)*1000)}. That’s a daydream, not a promise.`]}]];
+let pick=0;
+$('picks').innerHTML=DREAMS.map((d,i)=>`<button type="button" class="stb-button stb-button--outline stb-button--small" data-i="${i}" aria-pressed="${i===0}">${d[0]}</button>`).join('');
+const daydream=()=>{$('years-row').hidden=pick!==3||!now.year;$('years-out').textContent=$('years').value;const[a,b]=now.year?DREAMS[pick][1](now):['Nothing yet','Put in a bill that you could split, and the daydreaming can begin.'];
+ const s=document.createElement('strong');s.textContent=a;$('dream').replaceChildren(s,b)};
+const draw=()=>{
+ let bills=0,extra=0;const amount={};
+ for(const b of BILLS){const m=amount[b.id]=read(b.id)*b.per/12;bills+=m;extra+=m*(b.id==='car'&&$('share-car').checked?.5:b.share)}
+ extra=Math.round(extra);bills=Math.round(bills);
+ now={year:extra*12,month:extra,rent:amount.rent,trips:amount.vacations*12,debt:amount.debt+amount.loans};
+ $('extra').textContent=usd(extra);$('share').textContent=usd(bills-extra);
+ $('total').textContent=$('strip-total').textContent=usd(now.year);
+ $('carry').textContent=bills?`You cover ${usd(bills*12)} a year in bills and debt, and every one of them has your name on it.`:'No bills? Tell us everything.';
+ $('copied').textContent='';daydream()};
+$('bills').addEventListener('input',draw);
+$('bills').addEventListener('submit',e=>e.preventDefault());
+$('bills').addEventListener('focusin',e=>{if(e.target.inputMode)e.target.select()});
+$('picks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick=+b.dataset.i;
+ for(const x of $('picks').children)x.setAttribute('aria-pressed',x===b);daydream()});
+$('years').addEventListener('input',daydream);
+$('copy').addEventListener('click',async()=>{const t=`My singles tax is ${usd(now.year)} a year. That’s what I pay because there’s nobody to split the bills with. What’s yours? splitthebills.org/singles-tax`;
+ try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied. It only includes your total, not your bills.'}
+ catch{$('copied').textContent='Your browser blocked copying. Here it is: '+t}});
+draw();
+
+// The cost of being a woman. Pay figures are the middle pay of full-time, year-round workers.
+const US={women:55274,men:67361},CUT={women:51.71,men:34.56},CARE={women:807,men:340};
+const top=n=>n>=250000?'$250,000 or more':usd(n);
+const bars=(id,rows)=>{const max=Math.max(...rows.map(x=>x[1]),1);
+ $(id).replaceChildren(...rows.map(([label,n,kind,text])=>{const d=document.createElement('div'),s=document.createElement('span'),a=document.createElement('b'),c=document.createElement('b'),i=document.createElement('i');
+  d.className='bar '+kind;a.textContent=label;c.textContent=text||usd(n);a.style.fontWeight=c.style.fontWeight=400;i.style.width=n/max*100+'%';s.append(a,c);d.append(s,i);return d}))};
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+let zips=null,place=null; // the whole file is loaded once, so no ZIP code ever leaves the page
+const zipError=t=>{const e=$('zip-error');e.hidden=!t;e.textContent=t;if(t){$('zip').setAttribute('aria-invalid','true');$('zip').setAttribute('aria-describedby','zip-error')}else{$('zip').removeAttribute('aria-invalid');$('zip').removeAttribute('aria-describedby')}};
+const loadZips=()=>zips??=fetch('pay-by-zip.csv').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>new Map(t.trim().split('\n').slice(1).map(l=>{const[z,w,m]=l.split(',');return[z,{women:w*100,men:m?m*100:0}]}))).catch(()=>{zips=null;return null});
+const findZip=async()=>{const z=$('zip').value.trim();place=null;
+ if(!z)zipError('');
+ else if(!/^\d{5}$/.test(z))zipError(/^\d*$/.test(z)&&document.activeElement===$('zip')?'':'A ZIP code is five numbers, like 10001.');
+ else{const map=await loadZips();if($('zip').value.trim()!==z)return;
+  place=map?.get(z)||null;if(place)place={...place,zip:z};
+  zipError(place?'':map?'We don’t have solid numbers for that one. Try a ZIP code nearby.':'The ZIP codes didn’t load. Check your connection and try again.')}
+ drawPay()};
+const drawPay=()=>{const d=place||US,where=place?'in '+place.zip:'in the US',pay=read('pay'),gap=pay-d.women;
+ $('pay-slider').value=pay;
+ bars('pay-bars',[['You',pay,'you'],['Women '+where,d.women,'women',top(d.women)],...(d.men?[['Men '+where,d.men,'men',top(d.men)]]:[])]);
+ $('pay-say').textContent=!pay?'Put in your pay to see where you land.':d.women>=250000&&pay>=250000?'You’re up there with the top of the chart.':Math.abs(gap)<d.women*.03?`You’re right around the middle for women ${where}.`:`You make ${usd(Math.abs(gap))} ${gap>0?'more':'less'} than the typical woman ${where}.`;
+ const c=d.men&&d.women<250000&&d.men<250000?Math.round(d.women/d.men*100):0;
+ $('pay-gap').textContent=!d.men?`There aren’t solid numbers for men ${where}.`:!c?'':c<100?`Women ${where} make about ${c} cents for every dollar men make, working full time in all kinds of jobs.`:c===100?`Women and men ${where} make about the same, working full time in all kinds of jobs.`:`Plot twist: women ${where} make more than men do, working full time in all kinds of jobs.`};
+const drawCut=()=>{const p=read('cut'),n=+$('cuts').value,d=(p-CUT.men)*n;$('cuts-out').textContent=n;
+ bars('cut-bars',[['You',p,'you',money(p)],['Average woman’s cut',CUT.women,'women',money(CUT.women)],['Average man’s cut',CUT.men,'men',money(CUT.men)]]);
+ $('cut-say').textContent=!p?'Cutting your own? Brave.':Math.round(Math.abs(d))===0?'You pay what he pays.':d>0?`${usd(d)} a year more than the average man pays for the same number of cuts.`:`${usd(-d)} a year less than the average man pays. Never let that stylist go.`};
+const drawCare=()=>{const y=read('care')*12+Math.round(read('cut')*$('cuts').value),d=y-CARE.men;
+ bars('care-bars',[['You, haircuts included',y,'you'],['Single women',CARE.women,'women'],['Single men',CARE.men,'men']]);
+ $('care-say').textContent=!y?'Soap and confidence. We respect it.':d>0?`${usd(d)} a year more than the average single man.`:d===0?'Exactly what the average single man spends.':`${usd(-d)} a year less than the average single man. Teach us.`};
+$('pay').addEventListener('input',drawPay);
+$('pay-slider').addEventListener('input',()=>{$('pay').value=$('pay-slider').value;drawPay()});
+$('zip').addEventListener('focus',loadZips);$('zip').addEventListener('input',findZip);$('zip').addEventListener('blur',findZip);
+for(const i of['cut','cuts'])$(i).addEventListener('input',()=>{drawCut();drawCare()});
+$('care').addEventListener('input',drawCare);
+for(const i of['pay','cut','care'])$(i).addEventListener('focus',e=>e.target.select());
+drawPay();drawCut();drawCare();
+
+// The receipt. The upkeep average already includes haircuts, so they are taken out of the third line and never counted twice.
+let receipt='';
+const FIELDS=['pay','cut','care',...BILLS.map(b=>b.id)];
+const drawReceipt=()=>{const cuts=read('cut')*$('cuts').value,all=Math.max(0,Math.round(read('care')*12+cuts-CARE.men)),
+  hair=Math.min(all,Math.max(0,Math.round(cuts-CUT.men*$('cuts').value))),total=now.year+all,pay=read('pay'),part=pay?total/pay:0;
+ $('r-single').textContent=usd(now.year);$('r-cut').textContent=usd(hair);$('r-care').textContent=usd(all-hair);$('r-total').textContent=usd(total);
+ const means=[];
+ if(total&&pay&&part<1){const w=Math.max(1,Math.round(part*52)),day=new Date(2027,0,Math.max(1,Math.round(part*365))).toLocaleDateString('en-US',{month:'long',day:'numeric'});
+  means.push([`${w} ${w===1?'week':'weeks'} of work`,`Start on January 1, and you’d work until ${day} just to pay for it.`],[`A ${part<.01?'1% raise or less':Math.round(part*100)+'% raise'}`,'That’s what it would take to cover it, before taxes.'])}
+ else if(total&&pay)means.push(['More than a year of work','It’s bigger than the pay you put in.']);
+ if(total)means.push([usd(total*10)+' in ten years','That’s if nothing changes, not even the price of eggs.']);
+ else means.push(['Nothing extra','Either you’ve cracked it, or there are some blanks up there.']);
+ $('means').replaceChildren(...means.map(([a,b])=>{const l=document.createElement('li'),t=document.createElement('b');t.textContent=a;l.append(t,b);return l}));
+ const left=FIELDS.filter(i=>$(i).value===$(i).defaultValue).length;
+ $('r-example').textContent=left===FIELDS.length?'This receipt uses our example numbers. Scroll up and put in yours.':left?`${left} of ${FIELDS.length} answers are still our example numbers.`:'';
+ $('receipt-copied').textContent='';
+ receipt=`Being single and a woman costs me about ${usd(total)} extra a year.`+(means[0]&&total&&pay&&part<1?` That’s ${means[0][0]}.`:'')+' What’s yours? splitthebills.org/singles-tax'};
+document.addEventListener('input',drawReceipt);
+$('copy-receipt').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(receipt);$('receipt-copied').textContent='Copied. It leaves out your bills, your pay and your ZIP code.'}
+ catch{$('receipt-copied').textContent='Your browser blocked copying. Here it is: '+receipt}});
+drawReceipt();
+// Always open at the top, and jump to the answer without leaving a mark in the link.
+try{history.scrollRestoration='manual'}catch{}
+document.querySelector('.strip').addEventListener('click',e=>{e.preventDefault();$('answer').scrollIntoView()});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>

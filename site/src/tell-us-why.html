@@ -1,0 +1,88 @@
+<style>
+*{min-width:0}
+body{margin:0;overflow-x:clip;background:var(--pink)}
+p,h1,h2,ul,ol,fieldset{margin:0}
+[hidden]{display:none!important}
+.wrap{max-width:1188px;margin:0 auto;padding:var(--space-3) var(--space-4) var(--space-6)}
+.top{display:grid;gap:0 var(--space-6);margin-top:var(--space-4);align-items:end}
+.top .intro{display:grid;gap:var(--space-3)}
+.top img{display:block;width:200px;height:auto;margin:var(--space-3) auto 0}
+.cols,.side{display:grid;gap:var(--space-4);align-content:start}
+.pad{padding:var(--space-4);display:grid;gap:var(--space-3);align-content:start}
+.h2{font:400 28px/1.15 var(--font-display);text-wrap:balance}
+.pad ul,.pad ol{padding-left:24px;display:grid;gap:var(--space-2)}
+.olive{background:var(--olive)}
+.wide{margin-top:var(--space-4)}
+.wide p,.wide ul{max-width:44em}
+form.pad{gap:var(--space-5)}
+.ask{display:grid;gap:var(--space-2);border:0;padding:0}
+.ask legend,.ask .q{padding:0;margin-bottom:var(--space-2);font:400 28px/1.15 var(--font-display);text-wrap:balance}
+.ask .q{margin:0}
+.years{display:flex;flex-wrap:wrap;gap:var(--space-1)}
+.years label,.tick{display:flex;align-items:center;gap:10px;min-height:48px;box-sizing:border-box;cursor:pointer}
+.years label{padding:6px 16px 6px 12px;border:2px solid var(--blackberry);border-radius:var(--radius-card)}
+.years label:has(:checked){background:var(--blush)}
+.tick{align-items:start}
+.tick strong{display:block;font:400 20px/1.3 var(--font-display);font-size:26px}
+input[type=radio],input[type=checkbox]{flex:none;width:24px;height:24px;margin:0;accent-color:var(--blackberry)}
+textarea{display:block;width:100%;min-height:150px;box-sizing:border-box;padding:12px 14px;border:2px solid var(--blackberry);border-radius:var(--radius-field);background:var(--white);color:inherit;font:inherit;line-height:1.5;resize:vertical}
+textarea[aria-invalid=true]{border:3px solid var(--raspberry)}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--blackberry);outline-offset:3px}
+.bad{color:var(--raspberry);line-height:1.45}
+.small{font-size:16px}
+.line{width:100%;max-width:440px;height:52px;box-sizing:border-box;padding:0 14px;border:2px solid var(--blackberry);border-radius:var(--radius-field);background:var(--white);color:inherit;font:inherit}
+.line[aria-invalid=true]{border:3px solid var(--raspberry)}
+.trap{position:absolute;left:-9999px}
+.code{font:400 44px/1.1 var(--font-display);letter-spacing:.02em}
+.draft{padding:var(--space-2) var(--space-3);border:2px dashed var(--blackberry);border-radius:var(--radius-card);font-size:16px}
+@media(max-width:480px){.wrap{padding-inline:var(--space-3)}.pad{padding:var(--space-3)}}
+@media(min-width:860px){.top{grid-template-columns:1.5fr 1fr}.top .intro{padding-bottom:var(--space-5)}.top img{width:270px;margin:0 auto}.cols{grid-template-columns:1.6fr 1fr}.wide,form.pad{padding:var(--space-5)}}
+</style>
+<main id="main">
+<div class="top">
+ <div class="intro stb-wallpaper__quiet">
+  <h1 class="stb-headline">So, why are you single? You tell us.</h1>
+  <p class="stb-lead">Everybody else has a theory. We’d rather hear it from you, in a couple of sentences. Maybe you chose it, maybe it chose you, and maybe you like it here.</p>
+ </div>
+ <img src="white-dress-peek.svg" alt="" width="280" height="318">
+</div>
+<div class="cols">
+ <div>
+ <form class="stb-card pad" id="form" novalidate>
+  {draft}
+  <fieldset class="ask" id="years" aria-describedby="years-bad"><legend>How long have you been single?</legend>
+   <div class="years"><label><input type="radio" name="years" id="y1" value="under-1">Less than a year</label><label><input type="radio" name="years" id="y2" value="1-3">1 to 3 years</label><label><input type="radio" name="years" id="y3" value="4-6">4 to 6 years</label><label><input type="radio" name="years" id="y7" value="7-9">7 to 9 years</label><label><input type="radio" name="years" id="y4" value="10-up">10 years or more</label><label><input type="radio" name="years" id="y5" value="always">I’ve always been single</label><label><input type="radio" name="years" id="y6" value="skip">I’d rather not say</label></div>
+   <p class="bad" id="years-bad" hidden>Pick one. “I’d rather not say” counts.</p></fieldset>
+  <div class="ask"><label class="q" for="why">Why are you single, or why are you staying that way?</label>
+   <p id="why-help">A couple of sentences is plenty. Please leave out real names, workplaces, schools and towns.</p>
+   <textarea id="why" maxlength="600" rows="5" aria-describedby="why-help why-bad"></textarea>
+   <p class="small" id="left">Up to 600 characters</p>
+   <p class="bad" id="why-bad" hidden></p></div>
+  <fieldset class="ask" id="agree" aria-describedby="agree-bad"><legend>Before you send it</legend>
+   <label class="tick"><input type="checkbox" id="mine"><span><strong>It’s true and it’s mine.</strong>This is my own honest answer, and I’m responsible for what I wrote.</span></label>
+   <label class="tick"><input type="checkbox" id="post"><span><strong>You can post it without my name.</strong>You may shorten it, change details that could identify someone, or decide not to post it. You won’t change what I meant.</span></label>
+   <p class="bad" id="agree-bad" hidden>We need both ticked before you can send it.</p></fieldset>
+  <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" type="text" tabindex="-1" autocomplete="off"></div>
+  <div class="ask"><div><button class="stb-button" type="submit" id="send">Send my answer</button></div>
+   <p class="bad" id="send-bad" role="alert"></p>
+   <p class="small">You need to be 18 or older. We don’t ask for your name or email.</p></div>
+ </form>
+ <section class="stb-card pad" id="done" hidden><h2 class="h2" id="done-title" tabindex="-1">Got it, and thank you.</h2>
+  <p>A real person reads every answer. We can’t post them all, but we’re glad you told us.</p>
+  <p>Changed your mind later? Email {email} with this code, and we’ll delete your answer and take it down if it’s posted.</p>
+  <p class="code" id="code"></p>
+  <p class="small">Write it down now. We can’t look it up for you, because we don’t know who you are.</p></section>
+ </div>
+ <div class="side">
+  <section class="stb-card pad" aria-labelledby="next"><h2 class="h2" id="next">What happens next</h2>
+   <ol><li>We read every answer before anything is posted. We don’t post them all.</li><li>We may shorten it, and we change details that could point to someone. We don’t change what you meant.</li><li>We’ll post some of them here later.</li></ol></section>
+  <section class="stb-card pad olive" aria-labelledby="honest"><h2 class="h2" id="honest">Could someone figure out it’s you?</h2>
+   <p>Maybe. We can’t promise that nobody will ever recognize an answer, especially people who know you well. Please don’t send anything you wouldn’t want a friend to figure out.</p>
+   <p><a href="{privacy}#answers">What we do with your answer</a></p></section>
+ </div>
+</div>
+<section class="stb-card pad wide" aria-labelledby="help"><h2 class="h2" id="help">If someone hurt you</h2>
+ <p>We don’t post answers that accuse a person of a crime or abuse. That isn’t because we don’t believe you. A website like this one can’t give you the help you deserve, and these people can. They’re free and open day and night in the US.</p>
+ <ul><li>National Domestic Violence Hotline: call <a href="tel:+18007997233">1-800-799-7233</a>, text START to 88788, or visit <a href="https://www.thehotline.org/">thehotline.org</a>.</li><li>RAINN, for sexual assault: call <a href="tel:+18006564673">1-800-656-4673</a>, text HOPE to 64673, or visit <a href="https://rainn.org/hotline">rainn.org</a>.</li></ul>
+ <p>If you’re in danger right now, call <a href="tel:911">911</a>.</p></section>
+</main>

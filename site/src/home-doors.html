@@ -1,0 +1,55 @@
+<style>
+*{min-width:0}
+body{margin:0;overflow-x:clip;background:var(--pink)}
+p,h1,h2{margin:0}
+.wrap{max-width:1188px;margin:0 auto;padding:var(--space-3) var(--space-4) var(--space-6)}
+.hero{display:grid;gap:var(--space-4);margin-top:var(--space-4)}
+.words{display:grid;gap:var(--space-3);align-content:center}
+.hero h1{font-size:clamp(42px,6vw,76px);line-height:1.02}
+/* Two equal ways in: one for dating, one for the bills. */
+.doors{display:grid;gap:var(--space-3)}
+.door{display:grid;gap:var(--space-2);align-content:start;grid-template-rows:auto 1fr auto auto;padding:var(--space-4)}
+.door h2{font:400 28px/1.15 var(--font-display);text-wrap:balance}
+.door .stb-button{box-sizing:border-box;width:100%;padding-inline:var(--space-2);text-align:center}
+.door .also{display:flex;align-items:center;min-height:44px;font-size:17px;color:inherit}
+/* Everything else on the site, as one short bill. */
+.rest img{display:block;width:180px;height:auto;margin:0 auto}
+.rest nav{max-width:480px;margin:0 auto;padding:var(--space-1) var(--space-4)}
+.rest ul{margin:0;padding:0;list-style:none}
+.rest li+li{border-top:2px dashed var(--blackberry)}
+.rest a{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 var(--space-3);padding:14px 0;color:inherit;text-decoration:none}
+.rest b{font:400 26px/1.2 var(--font-display);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.rest a:hover b{text-decoration-thickness:4px}
+.rest a:focus-visible{outline:3px solid var(--blackberry);outline-offset:2px;border-radius:var(--radius-field)}
+@media(max-width:480px){.wrap{padding-inline:var(--space-3)}}
+@media(min-width:600px){.doors{grid-template-columns:1fr 1fr}}
+@media(min-width:860px){.hero{grid-template-columns:1.5fr 1fr;gap:var(--space-5);align-items:center}.words{gap:var(--space-4)}.rest img{width:210px}}
+</style>
+<main id="main">
+<div class="hero">
+ <div class="words">
+  <div class="words stb-wallpaper__quiet">
+   <h1 class="stb-headline">Forget dinner. Who’s splitting the rent?</h1>
+   <p class="stb-lead">This is a site for single women, whether you’re hoping to meet somebody or you’re happy as you are. We’ve got jokes about dating and real numbers on what it costs to run a whole life on one paycheck.</p>
+  </div>
+  <div class="doors">
+   <section class="stb-card door"><h2>Dating, or hoping to?</h2>
+    <p>Swipe through thirteen cards on what dating has put you through, and find out who owes whom.</p>
+    <a class="stb-button" href="{quiz}">Take the dating quiz</a>
+    <a class="also" href="{article:where-to-meet}">Or read: Where are you supposed to meet someone now?</a></section>
+   <section class="stb-card door"><h2>Just here for the bills?</h2>
+    <p>They come every month, dating or not. Put yours in and see what it costs to pay them all yourself.</p>
+    <a class="stb-button" href="{singles-tax}">Work out my singles tax</a>
+    <a class="also" href="{article:shop-for-one}">Or read: Why is it so hard to shop for one?</a></section>
+  </div>
+ </div>
+ <div class="rest">
+  <img src="green-dress-peek.svg" alt="" width="280" height="318">
+  <nav class="stb-card" aria-label="More on this site"><ul>
+   <li><a href="{articles}"><b>Articles</b> <span>No sugarcoating</span></a></li>
+   <li><a href="{map}"><b>Map</b> <span>You’ve got company</span></a></li>
+   <li><a href="{tell-us-why}"><b>Why are you single?</b> <span>You tell us</span></a></li>
+  </ul></nav>
+ </div>
+</div>
+</main>

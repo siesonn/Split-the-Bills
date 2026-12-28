@@ -1,0 +1,30 @@
+
+/* Parts of a page that open with a tap. */
+.fold{margin-top:var(--space-4)}
+.fold>summary{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);min-height:44px;padding:var(--space-3) var(--space-4);border-radius:var(--radius-card);background:var(--white);font-size:18px;text-decoration:none;cursor:pointer;list-style:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary h2{margin:0;font:400 28px/1.15 var(--font-display);text-wrap:balance}
+.fold>summary p{margin:var(--space-1) 0 0}
+.fold>summary::after{content:"";flex:none;width:26px;height:26px;background:linear-gradient(var(--blackberry) 0 0) 50%/100% 4px no-repeat,linear-gradient(var(--blackberry) 0 0) 50%/4px 100% no-repeat}
+.fold[open]>summary::after{background-size:100% 4px,0 0}
+.fold>summary:hover h2{text-decoration:underline;text-decoration-thickness:3px}
+.fold>summary:focus-visible{outline:3px solid var(--blackberry);outline-offset:3px}
+.fold>summary+*{margin-top:var(--space-2)}
+/* The same thing inside a white card: rows with a dashed line between them. */
+.fold.row{margin:0;border-top:2px dashed var(--blackberry)}
+.fold.row>summary{padding:var(--space-3) 0;border-radius:0}
+.folds .fold:first-child{border-top:0}
+.fold.row>summary+*{margin-top:0}
+.fold.row>:last-child:not(summary){padding-bottom:var(--space-4)}
+
+/* The menu stays on screen. When it sits on its own row under the logo (phones), the logo scrolls away and only the menu row stays.
+   sticky.js measures --menu-top, how far up the header slides, and marks the header while it's stuck. */
+html{scroll-padding-top:64px}
+.stb-header{position:sticky;top:var(--menu-top,0px);z-index:5}
+.stb-header::before{content:"";position:absolute;inset:0;z-index:-1;border-image:linear-gradient(var(--pink) calc(100% - 2px),var(--blackberry) 0) fill 0//0 100vmax;visibility:hidden}
+.stb-header[data-stuck]::before{visibility:visible}
+.stb-header[data-stuck] .stb-wallpaper__quiet{background:none;box-shadow:none}
+/* Someone using a keyboard can still see the logo and the sound switch when they reach them. */
+.stb-header:has(.stb-logo :focus-visible,.sound:focus-visible){top:0}
+@media(min-width:760px){html{scroll-padding-top:80px}}
+@media(min-width:860px){.left,.jump{top:88px!important}}

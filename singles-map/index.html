@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Singles heat map</title>
+<meta name="claude:search" content="An interactive heat map of the United States showing how many women are single in each state, by share or by number, for all ages or one age group. Tap a state or pick it from a list to see its figures, or open the table to rank all of them. Pink 1950s kitchen look with a housewife peeking over the map.">
+<link rel="stylesheet" href="system.css">
+<style>
+@font-face{font-family:"Spicy Rice";src:url(fonts/SpicyRice-Regular.ttf);font-display:swap}
+@font-face{font-family:Sniglet;src:url(fonts/Sniglet-Regular.ttf);font-display:swap}
+:root{color-scheme:light;--pink:#FFC4EB;--blush:#FFE4FA;--olive:#ABC798;--white:#FFF;--blackberry:#502F4C;--blackberry-deep:#361E33;--raspberry:#A3164A;
+--font-display:"Spicy Rice",Rockwell,serif;--font-text:Sniglet,"Trebuchet MS",sans-serif;
+--space-1:8px;--space-2:12px;--space-3:16px;--space-4:24px;--space-5:32px;--space-6:56px;--radius-field:8px;--radius-card:14px}
+*{min-width:0}
+body{margin:0;overflow-x:clip}
+.wrap{max-width:1188px;margin:0 auto;padding:var(--space-3) var(--space-4) var(--space-6)}
+.top{display:grid;gap:var(--space-4);margin-top:var(--space-4)}
+.intro{display:grid;gap:var(--space-3)}
+.woman{display:block;width:200px;height:auto;margin:0 auto}
+.pad{padding:var(--space-4)}
+h2{margin:0;font:400 28px/1.15 var(--font-display);text-wrap:balance}
+p{margin:0}
+section{margin-top:var(--space-6)}
+.map-card{position:relative;margin-top:0;display:grid;gap:var(--space-4)}
+.picks{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.controls{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:var(--space-3)}
+.selects{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3);flex:0 1 440px}
+.controls label{display:grid;gap:4px}
+select{width:100%;min-height:50px;padding:0 var(--space-2);border:2px solid var(--blackberry);border-radius:var(--radius-field);background:var(--white);color:inherit;font:inherit}
+.map{position:relative}
+.map svg{display:block;width:100%;height:auto;overflow:visible}
+.map path{stroke:var(--white);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer}
+.map .coast{fill:none;stroke:var(--blackberry);stroke-width:1;pointer-events:none}
+.map .ring{fill:none;stroke:var(--blackberry);stroke-width:4;pointer-events:none}
+.map .halo{fill:none;stroke:var(--white);stroke-width:8;pointer-events:none}
+.tip{position:absolute;pointer-events:none;background:var(--blackberry);color:var(--white);border-radius:var(--radius-field);padding:8px 12px;font-size:16px;line-height:1.3;white-space:nowrap}
+.tip b{display:block;font:400 26px/1.1 var(--font-display)}
+.legend{display:grid;grid-template-columns:repeat(5,1fr);margin:var(--space-2) 0 0;padding:0;list-style:none;font-size:16px;line-height:1.25}
+.legend i{display:block;height:18px;border:1px solid var(--blackberry);margin-bottom:4px}
+.legend li+li i{border-left:0}
+.panel{background:var(--blush);border-radius:var(--radius-card);padding:var(--space-4);display:grid;gap:var(--space-3);align-content:start}
+.panel dl{margin:0;display:grid;gap:var(--space-2)}
+.panel dt{font-size:16px}.panel dd{margin:0;font:400 28px/1.15 var(--font-display)}
+summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer;font-size:19px;text-decoration:underline}
+table{border-collapse:collapse;width:100%;font-size:17px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 0 8px 12px;text-align:right;font-weight:400;border-bottom:1px solid var(--pink);vertical-align:top}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{vertical-align:bottom;border-bottom:2px solid var(--blackberry)}
+.how{display:grid;gap:var(--space-2);max-width:42em}
+.how ul{margin:0;padding-left:22px;display:grid;gap:var(--space-2)}
+@media(max-width:480px){.selects{flex:1 1 100%;gap:var(--space-2)}.pad{padding:var(--space-3)}.map .ring{stroke-width:3}.map .halo{stroke-width:6}table{font-size:16px}th,td{padding-left:8px}}
+@media(max-width:359px){.selects{grid-template-columns:1fr}}
+@media(min-width:860px){
+ .top{grid-template-columns:1fr 300px;align-items:end;gap:var(--space-6)}
+ .woman{width:270px}
+ .pad{padding:var(--space-5)}
+ .cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:var(--space-5);align-items:start}
+}
+@media(max-width:859px){.cols{display:grid;gap:var(--space-4)}}
+</style></head>
+<body><div class="stb stb-wallpaper"><div class="wrap">
+<header class="stb-header"><div class="stb-logo"><a href="#">Split the Bills</a></div></header>
+<main>
+<div class="top">
+ <div class="intro stb-wallpaper__quiet">
+  <h1 class="stb-headline">It’s you and about 60 million other women</h1>
+  <p class="stb-lead">That’s how many women in the US are single: not married, and not living with a partner. It’s more than 4 in 10. Pick your age and your state, and see how much company you’ve got.</p>
+ </div>
+ <img class="woman" src="green-dress-peek.svg" alt="">
+</div>
+<section class="stb-card pad map-card" aria-label="Map of single women by state">
+ <div class="controls">
+  <div class="picks" role="group" aria-label="What the map shows">
+   <button type="button" class="stb-button stb-button--outline stb-button--small" data-mode="share">Share of women</button>
+   <button type="button" class="stb-button stb-button--outline stb-button--small" data-mode="count">Number of women</button>
+  </div>
+  <div class="selects">
+   <label for="age">Age<select id="age"><option value="all">All ages</option><option value="18-29">18 to 29</option><option value="30-39">30 to 39</option><option value="40-49">40 to 49</option><option value="50-64">50 to 64</option><option value="65+">65 and up</option></select></label>
+   <label for="state">Find a state<select id="state" data-sound="none"><option value="">The whole US</option></select></label>
+  </div>
+ </div>
+ <div class="cols">
+  <div>
+   <div class="map" id="map"></div>
+   <ul class="legend" id="legend"></ul>
+   <p class="stb-note" id="mode-note" style="margin-top:12px"></p>
+  </div>
+  <div class="panel" id="panel" aria-live="polite" aria-atomic="true"></div>
+ </div>
+ <details><summary>See every state in a table</summary>
+  <table><caption class="stb-note" id="caption" style="text-align:left;padding-bottom:8px"></caption><thead><tr><th scope="col">State</th><th scope="col">Share single</th><th scope="col">Single women</th></tr></thead><tbody id="rows"></tbody></table>
+ </details>
+</section>
+<section class="stb-card pad" aria-labelledby="how-title">
+ <h2 id="how-title">Who counts as single here</h2>
+ <div class="how" style="margin-top:12px">
+  <p>Women 18 and over who have never married, or are divorced or widowed, and don’t live with a partner. The Census doesn’t ask who’s dating, who’s happy about it or who’s just tired, so we can’t tell you that.</p>
+  <details><summary>How we worked it out</summary><ul>
+   <li>We started with every woman 18 and over who isn’t married: about 69 million.</li>
+   <li>Then we took out about 9 million who live with a partner, because they may have someone to split the bills with. The Census counts those couples by household, so this step is our estimate, not an official Census figure.</li>
+   <li>It only spots couples where one of them is the person the home is listed under. A few women living with a partner are still in the count.</li>
+   <li>Women who are separated but still legally married aren’t counted.</li>
+   <li>“Live alone” is a separate Census count. It can include a few married women who live apart from their spouse.</li>
+   <li>These numbers come from a survey, so each has a margin of error. Small states have bigger ones, so don’t read much into a gap of a point or two.</li>
+   <li>For the age groups, the unmarried counts are 2025 Census figures. The Census doesn’t publish how many women of each age live with a partner in each state. So we took each state’s 2025 total and spread it across the ages, using the 2024 survey records. That makes the age numbers rougher than the all-ages ones, most of all in small states.</li>
+  </ul></details>
+  <details><summary>Where the numbers come from</summary><ul>
+   <li>US Census Bureau, American Community Survey, 2025 1-year estimates: <a href="https://data.census.gov/table/ACSDT1Y2025.B12002">marital status by age (B12002)</a>, <a href="https://data.census.gov/table/ACSDT1Y2025.B11009">couples by household (B11009)</a> and <a href="https://data.census.gov/table/ACSDT1Y2025.B11010">people living alone (B11010)</a>.</li>
+   <li>For partners by age: <a href="https://www.census.gov/programs-surveys/acs/microdata.html">American Community Survey public use records</a>, 2024 1-year.</li>
+   <li>The map covers the 50 states and Washington, DC.</li>
+  </ul></details>
+ </div>
+</section>
+</main></div></div>
+<script src="system.js"></script>
+<script>SplitTheBills.logo(document.querySelector('.stb-logo'));</script>
+<script src="states.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const RAMP=['#FFC4EB','#E596CD','#C064A3','#8A4579','#502F4C'];
+const AGES={ // name used in sentences, and where the share map changes color. Each age has its own steps, because singleness varies so much by age.
+ 'all':['18 and over',[36,39,42,45]],'18-29':['18 to 29',[60,64,68,72]],'30-39':['30 to 39',[24,28,32,36]],
+ '40-49':['40 to 49',[22,25,28,31]],'50-64':['50 to 64',[26,29,32,35]],'65+':['65 and up',[44,47,50,53]]};
+let age='all';
+const women=s=>s.by[age][0],single=s=>s.by[age][1],moe=s=>s.by[age][2];
+const share=s=>100*single(s)/women(s);
+const near=(n,step)=>(Math.round(n/step)*step).toLocaleString('en-US');
+const about=n=>n>=1e7?(n/1e6).toFixed(1)+' million':near(n,1000);
+const MODES={
+ share:{of:share,get cuts(){return AGES[age][1]},get labels(){const c=this.cuts;return[`Under ${c[0]}%`,...c.slice(1).map((n,i)=>`${c[i]} to ${n}%`),`${c[3]}% and up`]},show:s=>share(s).toFixed(1)+'%',
+  get note(){return age==='all'?'Darker means a bigger share of the state’s women are single.':`Darker means a bigger share of the state’s women aged ${AGES[age][0]} are single. The percentages in the key change with each age, so compare states here, not colors between ages.`}},
+ count:{of:single,get cuts(){return age==='all'?[25e4,5e5,1e6,2e6]:[25e3,75e3,2e5,5e5]},get labels(){return age==='all'?['Under 250k','250k and up','500k and up','1M and up','2M and up']:['Under 25k','25k and up','75k and up','200k and up','500k and up']},show:s=>about(single(s)),
+  note:'Darker means more single women. Mostly, that’s a map of where more people live.'}};
+let mode='share',picked='';
+const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','-60 5 1030 595');svg.setAttribute('role','img');
+const shapes=STATES.map(s=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',s.path);svg.append(p);return p});
+const extra=c=>{const p=document.createElementNS(NS,'path');p.setAttribute('class',c);svg.append(p);return p};
+extra('coast').setAttribute('d',COAST);
+const halo=extra('halo'),ring=extra('ring');
+const tip=document.createElement('div');tip.className='tip';tip.hidden=true;
+$('map').append(svg,tip);
+$('state').append(...STATES.map(s=>new Option(s.name,s.name)));
+const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
+const where=s=>s.name==='District of Columbia'?'Washington, DC':s.name;
+const draw=()=>{
+ const m=MODES[mode];
+ STATES.forEach((s,i)=>shapes[i].setAttribute('fill',RAMP[m.cuts.filter(c=>m.of(s)>=c).length]));
+ svg.setAttribute('aria-label',`Map of the US shaded by ${mode==='share'?'the share':'the number'} of women ${AGES[age][0]} who are single. The same figures are in the table below, and you can pick a state from the list.`);
+ for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',b.dataset.mode===mode);
+ $('legend').replaceChildren(...m.labels.map((t,i)=>{const li=el('li','');const k=document.createElement('i');k.style.background=RAMP[i];li.append(k,t);return li}));
+ $('mode-note').textContent=m.note;$('caption').textContent=`Women ${AGES[age][0]}`;
+ $('rows').replaceChildren(...[...STATES].sort((a,b)=>m.of(b)-m.of(a)).map(s=>{const r=document.createElement('tr'),h=el('th',where(s));h.scope='row';r.append(h,el('td',MODES.share.show(s)),el('td',near(single(s),1000)));return r}));
+};
+const pick=name=>{
+ picked=name;const s=STATES.find(x=>x.name===name)||US,d=s.path||'';
+ $('state').value=name;ring.setAttribute('d',d);halo.setAttribute('d',d);
+ const dl=document.createElement('dl');
+ for(const[a,b]of[[age==='all'?'Share of women who are single':'Share of women this age who are single',share(s).toFixed(1)+'%'],age==='all'?['Women who live alone',about(s.alone)]:['All women this age',about(women(s))]]){const g=document.createElement('div');g.append(el('dt',a),el('dd',b));dl.append(g)}
+ const top=document.createElement('div');top.append(el('h2',s===US?'The whole US':where(s)),el('div',about(single(s)),'stb-total'),el('div',age==='all'?'single women':`single women aged ${AGES[age][0]}`));
+ $('panel').replaceChildren(top,dl,
+  el('p',`If they all came to brunch, you’d need about ${about(single(s)/4)} tables of four. Separate checks, obviously.`),
+  el('p',`The count could be off by about ${near(moe(s),moe(s)<1e4?100:1000)} either way.${moe(s)/women(s)>.04?' That’s a lot for a group this size, so treat it as a rough guess.':''}`,'stb-note'));
+};
+// The darker the state, the higher the note.
+const sing=()=>{const s=STATES.find(x=>x.name===picked),m=MODES[mode];SplitTheBills.sound?.play(s?'note':'pop',s?m.cuts.filter(c=>m.of(s)>=c).length:0)};
+const at=e=>shapes.indexOf(e.target);
+svg.addEventListener('click',e=>{const i=at(e);if(i>=0){pick(picked===STATES[i].name?'':STATES[i].name);sing()}});
+svg.addEventListener('pointermove',e=>{const i=at(e);if(i<0||e.pointerType==='touch'){tip.hidden=true;return}
+ const s=STATES[i],b=$('map').getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+ tip.replaceChildren(el('b',MODES[mode].show(s)),where(s));tip.hidden=false;
+ tip.style.left=Math.max(0,Math.min(x+14,b.width-tip.offsetWidth))+'px';tip.style.top=(y>tip.offsetHeight+14?y-tip.offsetHeight-12:y+20)+'px'});
+svg.addEventListener('pointerleave',()=>tip.hidden=true);
+$('state').addEventListener('change',e=>{pick(e.target.value);sing()});
+$('age').addEventListener('change',e=>{age=e.target.value;draw();pick(picked)});
+for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{mode=b.dataset.mode;draw()});
+const start=d=>{if(d?.mode in MODES)mode=d.mode;if(d?.age in AGES)age=d.age;$('age').value=age;draw();pick(d?.picked||'')};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({mode,age,picked}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body></html>

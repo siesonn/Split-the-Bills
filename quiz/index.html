@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dating swipe quiz</title>
+<meta name="claude:search" content="A swipe quiz about dating on a website for single women. Thirteen cards, one at a time: swipe right if it happened to you, left if it didn't, or use the buttons. Each answer shows how many other people said the same, and the end shows a funny result, a tally of who owes whom, and every answer. Pink 1950s kitchen look with housewives leaning on the cards. Draft with sample percentages. Also called a have you ever or would you rather game.">
+<link rel="stylesheet" href="system.css">
+<style>
+@font-face{font-family:"Spicy Rice";src:url(fonts/SpicyRice-Regular.ttf);font-display:swap}
+@font-face{font-family:Sniglet;src:url(fonts/Sniglet-Regular.ttf);font-display:swap}
+:root{color-scheme:light;--pink:#FFC4EB;--blush:#FFE4FA;--olive:#ABC798;--white:#FFF;--blackberry:#502F4C;--blackberry-deep:#361E33;--raspberry:#A3164A;
+--font-display:"Spicy Rice",Rockwell,serif;--font-text:Sniglet,"Trebuchet MS",sans-serif;
+--space-1:8px;--space-2:12px;--space-3:16px;--space-4:24px;--space-5:32px;--space-6:56px;--radius-field:8px;--radius-card:14px}
+*{min-width:0}
+body{margin:0;overflow-x:clip;background:var(--pink)}
+[hidden]{display:none!important}
+p,h1,h2,h3,ul{margin:0}
+.stb{min-height:100vh}
+.wrap{max-width:1188px;margin:0 auto;padding:var(--space-2) var(--space-4) var(--space-6)}
+.stb h1:focus-visible,.stb h2:focus-visible{outline:0}
+.tag{display:inline-block;padding:2px 10px;border:2px dashed var(--blackberry);border-radius:var(--radius-field);font-size:16px;line-height:1.4}
+.h2{font:400 28px/1.15 var(--font-display);text-wrap:balance}
+.wide{width:100%}
+
+.start{display:grid;gap:var(--space-4);margin-top:var(--space-3);align-items:center}
+.intro{display:grid;gap:var(--space-3);justify-items:start}
+.start img{display:block;width:220px;height:auto;margin:0 auto}
+
+.stb-quiz{max-width:410px}
+.stb-quiz__woman{width:auto;height:200px;margin-top:var(--space-1)}
+.stb-quiz__card{min-height:250px}
+.stb-quiz{touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.stb-quiz button{touch-action:manipulation}
+/* The picture takes whatever room the question leaves, so short questions don't leave a blank card. */
+.asking.stb-quiz__card{padding:0 var(--space-4) var(--space-3);gap:var(--space-2);overflow:hidden}
+.asking .foot{display:none}
+.art{position:relative;flex:1;min-height:88px;margin:0 calc(-1*var(--space-4));background:var(--blush);pointer-events:none}
+.art.olive{background:var(--olive)}
+.art svg{position:absolute;inset:8px 0;width:100%;height:calc(100% - 16px)}
+.art span{position:absolute;left:var(--space-3);bottom:6px;font-size:16px;line-height:1.3}
+.low{display:grid;gap:var(--space-1)}
+.cues{display:flex;justify-content:space-between;gap:var(--space-2);font-size:16px;line-height:1.25}
+.cues>span{display:flex;align-items:center;gap:var(--space-1);margin:0 -8px;padding:6px 8px;border-radius:var(--radius-field)}
+.cues>span+span{text-align:right}
+.cues svg{flex:none;width:30px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.cues .on{background:var(--blush);outline:2px solid var(--blackberry)}.cues .on+.on,.cues span+.on{background:var(--olive)}
+.cues.both>span{flex:1;justify-content:center;margin:0;text-align:center}
+.stb-quiz__card:not(.asking){cursor:pointer}
+.foot{display:flex;align-items:center;min-height:28px;justify-content:space-between;gap:var(--space-3);font-size:16px}
+.reveal{display:grid;gap:var(--space-2)}
+.same .stb-total{flex:none}
+.same{display:flex;align-items:center;gap:var(--space-2);line-height:1.3}
+.bar{display:flex;height:22px;border:2px solid var(--blackberry);border-radius:var(--radius-field);overflow:hidden}
+.bar i{background:var(--blush)}.bar i+i{background:var(--olive);border-left:2px solid var(--blackberry)}
+.ends{display:flex;justify-content:space-between;gap:var(--space-3);font-size:16px;line-height:1.3}
+.early{font:400 28px/1.12 var(--font-display);text-wrap:balance}
+
+.end{display:grid;gap:var(--space-4);margin-top:var(--space-3);align-items:start}
+.end>img{display:block;height:280px;width:auto;margin:0 auto}
+.stack{display:grid;gap:var(--space-4)}
+.owe{overflow:hidden}
+.owe .stb-split>div{gap:var(--space-1)}
+.pad{padding:var(--space-4);display:grid;gap:var(--space-3)}
+.list{list-style:none;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px var(--space-3);padding:var(--space-2) 0;border-top:1px solid var(--pink);line-height:1.35}
+.list li span:nth-child(n+2){font-size:16px}
+.list li span:nth-child(2){text-align:right}
+.next{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+
+.draft{max-width:640px;margin:var(--space-6) auto 0;padding:var(--space-3);border:2px dashed var(--blackberry);border-radius:var(--radius-card);background:var(--pink);display:grid;gap:var(--space-2);font-size:16px}
+.draft div{display:flex;flex-wrap:wrap;gap:var(--space-1)}
+@media(max-width:699px){.playing .stb-header nav{display:none}}
+@media(max-width:480px){.wrap{padding-inline:var(--space-3)}}
+@media(min-width:700px){
+ .start{grid-template-columns:1.3fr 1fr;gap:var(--space-6);margin-top:var(--space-6)}
+ .start img{width:min(100%,330px)}
+ .end{grid-template-columns:minmax(200px,1fr) 1.6fr;gap:var(--space-6);margin-top:var(--space-5)}
+ .end>img{height:auto;width:min(100%,330px)}
+}
+@media(max-width:699px) and (max-height:760px){.stb-quiz__woman{height:150px}}
+@media(min-width:700px) and (min-height:800px){.stb-quiz__woman{height:277px}}
+</style></head>
+<body><div class="stb stb-wallpaper" id="page"><div class="wrap">
+<header class="stb-header">
+ <div class="stb-logo"><a href="#start">Split the Bills</a></div>
+ <nav class="stb-wallpaper__quiet" aria-label="Main"><a href="#start" aria-current="page">Quiz</a><a href="../calculator/index.html">Singles tax</a><a href="../articles/index.html">Articles</a></nav>
+</header>
+
+<main>
+<section class="start" id="start-view">
+ <div class="intro stb-wallpaper__quiet">
+  <h1 class="stb-headline" tabindex="-1" id="start-title">Has dating done this to you, too?</h1>
+  <p class="stb-lead">Thirteen cards. Swipe right if it happened, left if it didn’t. Once enough people have played, you’ll also see how you compare.</p>
+  <button class="stb-button" type="button" id="go">Start swiping</button>
+  <p class="stb-note">There are buttons too, if you don’t swipe. We only count answers. We never ask who you are.</p>
+ </div>
+ <img src="green-dress-peek.svg" alt="">
+</section>
+
+<section id="quiz-view" hidden aria-label="Quiz">
+ <div class="stb-quiz">
+  <img class="stb-quiz__woman" id="woman" src="green-dress-peek.svg" alt="" draggable="false">
+  <div class="stb-card stb-quiz__card" id="card">
+   <div class="art" id="art"><svg viewBox="0 0 200 120" aria-hidden="true"></svg><span id="count-art"></span></div>
+   <h2 class="stb-quiz__question" id="question" tabindex="-1"></h2>
+   <div class="reveal" id="reveal" hidden></div>
+   <div class="low">
+   <div class="cues" id="cues" aria-hidden="true"><span id="cue-no"><svg viewBox="0 0 30 20"><path d="M28 10H3M11 2L3 10l8 8"/></svg><span>Swipe left:<br>not me</span></span><span id="cue-yes"><span>Swipe right:<br>been there</span><svg viewBox="0 0 30 20"><path d="M2 10h25M19 2l8 8-8 8"/></svg></span></div>
+   <div class="cues both" id="cues-next" aria-hidden="true" hidden><span id="cue-next"></span></div>
+   <div class="foot"><span id="count"></span><span id="hint"></span></div>
+   </div>
+  </div>
+  <div class="stb-quiz__answers" id="answers" data-sound="none"><button class="stb-button stb-button--outline" type="button" id="no">Not me</button><button class="stb-button" type="button" id="yes">Been there</button></div>
+  <div class="stb-quiz__answers" id="onward" style="grid-template-columns:1fr" data-sound="none" hidden><button class="stb-button" type="button" id="next">Next card</button></div>
+  <div class="stb-quiz__undo"><button class="stb-button stb-button--text" type="button" id="undo" data-sound="undo">Undo last</button></div>
+  <p id="say" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+ </div>
+</section>
+
+<section class="end" id="end-view" hidden>
+ <img src="blackberry-dress-bill.svg" alt="">
+ <div class="stack">
+  <div class="stb-card owe">
+   <div class="pad"><h1 class="stb-headline" id="title" tabindex="-1"></h1><p id="line"></p></div>
+   <div class="stb-split"><div><span>Dating owes you</span><span class="stb-total" id="owes-you"></span></div><div><span>You owe dating</span><span class="stb-total" id="you-owe"></span></div></div>
+   <div class="pad"><p id="settle"></p>
+    <div class="next"><button class="stb-button" type="button" id="copy">Copy my result</button><button class="stb-button stb-button--outline" type="button" id="again">Take it again</button></div>
+    <p class="stb-note" id="copied" role="status"></p></div>
+  </div>
+  <div class="stb-card pad" id="crowd"></div>
+  <div class="stb-card pad" id="help" hidden><h2 class="h2">About that scammer</h2><p>They do this for a living, and they’re good at it. It isn’t in your score, because it was never on you. If you sent money or just want it on record, you can report it at <a href="https://reportfraud.ftc.gov/">ReportFraud.ftc.gov</a>.</p></div>
+  <div class="stb-card pad"><h2 class="h2">Card by card</h2><ul class="list" id="list"></ul></div>
+  <div class="stb-card pad"><h2 class="h2">The electric company never ghosts</h2><p>See what it costs to run a whole house on one paycheck.</p><div><a class="stb-button" href="../calculator/index.html">Work out my singles tax</a></div></div>
+ </div>
+</section>
+</main>
+
+<aside class="draft" aria-label="Draft settings">
+ <p>Only in this draft. The percentages are made up so you can see how it feels. Try each version:</p>
+ <div id="modes"><button class="stb-button stb-button--outline stb-button--small" type="button" data-mode="sample">Plenty of answers</button><button class="stb-button stb-button--outline stb-button--small" type="button" data-mode="early">First visitors</button><button class="stb-button stb-button--outline stb-button--small" type="button" data-mode="off">Counter unavailable</button></div>
+</aside>
+</div></div>
+
+<script src="system.js"></script>
+<script>SplitTheBills.logo(document.querySelector('.stb-logo'));</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+// side: them = dating did it to you, you = the joke is on us, scam = never scored or joked about.
+// sample = made-up share who said "Been there". Replace with real counts from the site's counter before launch.
+const CARDS=[
+ {id:'stood-up',side:'them',sample:46,q:'You got stood up.',yes:'You got dressed and left the house. That was the hard part.',no:'Somebody always showed up. Frame that.'},
+ {id:'split-bill',side:'them',sample:58,q:'Your date asked to split the bill.',yes:'Now ask them about the electric bill.',no:'Nobody’s asked. Not even for the tip.'},
+ {id:'you-ghosted',side:'you',sample:67,q:'You ghosted someone.',yes:'Boo.',no:'You sent the whole text. Respect.'},
+ {id:'photos',side:'them',sample:71,q:'They looked nothing like the photo.',yes:'That photo was several haircuts ago.',no:'Everyone matched? Buy a lottery ticket.'},
+ {id:'marriage',side:'them',sample:24,q:'Marriage came up before a date did.',yes:'Dinner first. Then the registry.',no:'Nobody skipped ahead. Good.'},
+ {id:'scam-money',side:'scam',sample:33,q:'A match you never met wanted money.',yes:'That’s a scammer’s script. You didn’t write it.',no:'If one ever does, the answer is no.'},
+ {id:'looked-up',side:'you',sample:82,q:'You looked someone up before a date.',yes:'That’s not snooping. That’s reading the label.',no:'No research at all? Brave.'},
+ {id:'ghosted',side:'them',sample:79,q:'You got ghosted.',yes:'The phone works. We checked.',no:'They all said goodbye? In full sentences?'},
+ {id:'situationship',side:'them',sample:61,q:'You’ve been in a situationship.',yes:'All the errands of a relationship, none of the title.',no:'You asked “what are we?” and got an answer. Incredible.'},
+ {id:'fake-emergency',side:'you',sample:29,q:'You faked an emergency to leave.',yes:'We hope your roommate’s cat feels better.',no:'You stayed for dessert on principle.'},
+ {id:'scam-crisis',side:'scam',sample:27,q:'A match had a sudden crisis overseas.',yes:'It’s a scammer’s favorite chapter. None of it is on you.',no:'If one ever does, call a friend before you do anything.'},
+ {id:'the-ex',side:'them',sample:63,q:'You heard all about the ex.',yes:'You could pick the ex out of a lineup.',no:'Not one ex at the table. How roomy.'},
+ {id:'second-date',side:'you',sample:54,q:'You went on a second date to be nice.',yes:'Very polite. Very long evening.',no:'One and done. Teach a class.'}];
+// The drawing on each card: the panel color, then the picture on a 200 by 120 sheet. Same flat style as the article pictures.
+const ART={
+ 'stood-up':['blush','<path d="M188 18v92M164 74v36M164 74h24" stroke="#502F4C" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M36 62h108l10 48H26z" fill="#ABC798"/><path d="M30 58h120v9q-7.500 9-15 0t-15 0-15 0-15 0-15 0-15 0-15 0-15 0z" fill="#FFF"/><path d="M49 28h18c1 14-2 21-9 21s-10-7-9-21z" fill="#FFF"/><path d="M49 36h18c0 9-3 13-9 13s-9-4-9-13z" fill="#A3164A"/><path d="M58 48v12M51 61h14" stroke="#502F4C" stroke-width="3" stroke-linecap="round"/><path d="M113 28h18c1 14-2 21-9 21s-10-7-9-21z" fill="#FFF"/><path d="M122 48v12M115 61h14" stroke="#502F4C" stroke-width="3" stroke-linecap="round"/><path d="M83 40c0-5 14-5 14 0v20H83z" fill="#FFC4EB"/><path d="M94 42c5 0 5 12 2 12s-2-6-4-8z" fill="#FFC4EB"/><path d="M90 37c-7-8-1-13 0-21 6 8 8 14 0 21z" fill="#F4B740"/><path d="M78 61h24" stroke="#502F4C" stroke-width="5" stroke-linecap="round"/>'],
+ 'split-bill':['olive','<g transform="rotate(-9 60 60)"><path d="M46 8h46l-6 13 7 13-8 13 8 13-8 13 8 13-7 13 6 13-6-5-10 6-10-6-10 6-10-6z" fill="#FFF"/><path d="M56 30h20M56 46h16M56 62h20" stroke="#502F4C" stroke-width="5" stroke-linecap="round"/><text x="66" y="95" font-size="24" fill="#502F4C" text-anchor="middle" font-family="Spicy Rice,serif">$</text></g><g transform="rotate(9 140 60)"><path d="M108 8h46v104l-10-6-10 6-10-6-10 6-6-5 6-13-7-13 8-13-8-13 8-13-7-13z" fill="#FFC4EB"/><path d="M124 30h20M128 46h16M124 62h20" stroke="#502F4C" stroke-width="5" stroke-linecap="round"/><text x="135" y="95" font-size="24" fill="#502F4C" text-anchor="middle" font-family="Spicy Rice,serif">$</text></g>'],
+ 'you-ghosted':['olive','<path d="M58 112V54c0-28 18-46 42-46s42 18 42 46v58l-14-11-14 11-14-11-14 11-14-11z" fill="#FFF"/><ellipse cx="88" cy="48" rx="6" ry="9" fill="#502F4C"/><ellipse cx="114" cy="48" rx="6" ry="9" fill="#502F4C"/><path d="M92 68c5 6 13 6 18 0" stroke="#502F4C" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="77" cy="62" r="6" fill="#FFC4EB"/><circle cx="125" cy="62" r="6" fill="#FFC4EB"/><path d="M138 72c12-2 16-8 18-16" stroke="#FFF" stroke-width="14" stroke-linecap="round" fill="none"/><g transform="rotate(14 162 42)"><rect x="149" y="18" width="28" height="46" rx="6" fill="#502F4C"/><rect x="153" y="24" width="20" height="32" rx="2" fill="#FFC4EB"/></g>'],
+ 'photos':['blush','<g transform="rotate(-6 66 60)"><rect x="26" y="6" width="80" height="106" rx="4" fill="#FFF"/><rect x="34" y="14" width="64" height="72" fill="#ABC798"/><path d="M66 50v36M66 74c-10 0-14-6-15-12 9 0 15 5 15 12zM66 80c10 0 14-6 15-12-9 0-15 5-15 12z" stroke="#502F4C" stroke-width="3" fill="#502F4C"/><ellipse cx="66" cy="28" rx="6" ry="11" fill="#F4B740" transform="rotate(0 66 42)"/><ellipse cx="66" cy="28" rx="6" ry="11" fill="#F4B740" transform="rotate(45 66 42)"/><ellipse cx="66" cy="28" rx="6" ry="11" fill="#F4B740" transform="rotate(90 66 42)"/><ellipse cx="66" cy="28" rx="6" ry="11" fill="#F4B740" transform="rotate(135 66 42)"/><ellipse cx="66" cy="28" rx="6" ry="11" fill="#F4B740" transform="rotate(180 66 42)"/><ellipse cx="66" cy="28" rx="6" ry="11" fill="#F4B740" transform="rotate(225 66 42)"/><ellipse cx="66" cy="28" rx="6" ry="11" fill="#F4B740" transform="rotate(270 66 42)"/><ellipse cx="66" cy="28" rx="6" ry="11" fill="#F4B740" transform="rotate(315 66 42)"/><circle cx="66" cy="42" r="9" fill="#502F4C"/></g><path d="M130 84h44l-6 28h-32z" fill="#A3164A"/><path d="M126 76h52v11h-52z" fill="#502F4C"/><path d="M152 76c-2-20-2-30 8-34 8-2 13 3 13 10" stroke="#502F4C" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M152 68c-8 2-13-1-16-6 8-3 14 0 16 6z" fill="#ABC798"/><ellipse cx="173" cy="56" rx="4" ry="7" fill="#F4B740"/><ellipse cx="180" cy="53" rx="4" ry="7" fill="#F4B740" transform="rotate(-50 180 53)"/>'],
+ 'marriage':['olive','<circle cx="100" cy="62" r="50" fill="#FFF"/><circle cx="100" cy="62" r="36" fill="#FFE4FA"/><circle cx="100" cy="70" r="17" fill="none" stroke="#F4B740" stroke-width="7"/><path d="M86 34h28l8 10-22 20-22-20z" fill="#FFC4EB" stroke="#502F4C" stroke-width="3" stroke-linejoin="round"/><path d="M78 44h44M94 44l6 18 6-18" stroke="#502F4C" stroke-width="3" fill="none"/><path d="M26 14v22M34 14v22M18 14v22M18 34c0 12 16 12 16 0M26 44v64" stroke="#502F4C" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M172 12v96M172 12c12 8 14 34 10 50h-10z" stroke="#502F4C" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#502F4C"/>'],
+ 'scam-money':['blush','<path d="M46 8h108c10 0 16 6 16 16v48c0 10-6 16-16 16H92l-26 24 3-24H46c-10 0-16-6-16-16V24c0-10 6-16 16-16z" fill="#ABC798"/><g transform="translate(98 38) scale(1.15)"><path d="M-36-10C-24-17-10-14 0-8 10-14 24-17 36-10 39 6 28 15 17 14 8 14 5 8 0 7-5 8-8 14-17 14-28 15-39 6-36-10z" fill="#361E33"/><path d="M36-6l16-9-4 11 8 7-18 1z" fill="#361E33"/><ellipse cx="-16" cy="-1" rx="9" ry="6.5" fill="#FFF"/><ellipse cx="16" cy="-1" rx="9" ry="6.5" fill="#FFF"/><circle cx="-11" cy="-1" r="4" fill="#361E33"/><circle cx="21" cy="-1" r="4" fill="#361E33"/></g><text x="100" y="82" font-size="28" fill="#502F4C" text-anchor="middle" font-family="Spicy Rice,serif">$$$</text>'],
+ 'looked-up':['olive','<rect x="38" y="10" width="92" height="102" rx="8" fill="#FFF"/><circle cx="84" cy="42" r="15" fill="#FFC4EB"/><path d="M58 80c0-15 11-22 26-22s26 7 26 22z" fill="#FFC4EB"/><path d="M54 92h60M54 102h38" stroke="#502F4C" stroke-width="5" stroke-linecap="round"/><path d="M144 80l24 26" stroke="#502F4C" stroke-width="13" stroke-linecap="round"/><circle cx="122" cy="56" r="33" fill="#FFE4FA" stroke="#502F4C" stroke-width="8"/><path d="M104 58c8-15 28-15 36 0-8 13-28 13-36 0z" fill="#FFF" stroke="#502F4C" stroke-width="3"/><circle cx="124" cy="57" r="7" fill="#502F4C"/><path d="M106 48l-5-6M122 43v-8M138 48l5-6" stroke="#502F4C" stroke-width="4" stroke-linecap="round"/>'],
+ 'ghosted':['blush','<rect x="66" y="4" width="68" height="112" rx="12" fill="#502F4C"/><rect x="73" y="14" width="54" height="90" rx="4" fill="#FFF"/><rect x="88" y="20" width="34" height="15" rx="7" fill="#FFC4EB"/><rect x="82" y="40" width="40" height="15" rx="7" fill="#FFC4EB"/><rect x="96" y="60" width="26" height="15" rx="7" fill="#FFC4EB"/><circle cx="83" cy="91" r="3" fill="#502F4C"/><circle cx="93" cy="91" r="3" fill="#502F4C"/><circle cx="103" cy="91" r="3" fill="#502F4C"/><path d="M30 84c14-3 18-12 14-24M44 60l-6 8M44 60l8 6" stroke="none" fill="none"/><circle cx="162" cy="34" r="20" fill="#FFF" stroke="#502F4C" stroke-width="5"/><path d="M162 22v12l8 6" stroke="#502F4C" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(36 78)"><path d="M-18 26V4c0-13 8-20 18-20S18-9 18 4v22l-6-5-6 5-6-5-6 5-6-5z" fill="#FFF" opacity=".75"/><circle cx="-5" cy="2" r="3" fill="#502F4C"/><circle cx="6" cy="2" r="3" fill="#502F4C"/></g>'],
+ 'situationship':['olive','<g transform="rotate(-4 100 60)"><rect x="28" y="8" width="144" height="104" rx="14" fill="#A3164A"/><path d="M28 42h144v50H28z" fill="#FFF"/><text x="100" y="33" font-size="22" fill="#FFF" text-anchor="middle" font-family="Spicy Rice,serif">Hello, we are</text><text x="100" y="87" font-size="48" fill="#502F4C" text-anchor="middle" font-family="Spicy Rice,serif">???</text></g>'],
+ 'fake-emergency':['blush','<path d="M56 46L54 8l28 18h36l28-18-2 38c6 34-14 64-44 64S50 80 56 46z" fill="#502F4C"/><path d="M62 28l-1-9 12 9zM138 28l1-9-12 9z" fill="#FFC4EB"/><g transform="rotate(-18 82 32)"><rect x="62" y="24" width="42" height="15" rx="7" fill="#FFC4EB"/><path d="M78 24v15M88 24v15" stroke="#A3164A" stroke-width="2"/></g><path d="M66 56h26c0 18-26 18-26 0zM108 56h26c0 18-26 18-26 0z" fill="#FFF"/><path d="M80 56h11c0 11-11 11-11 0zM122 56h11c0 11-11 11-11 0z" fill="#361E33"/><path d="M95 78h10l-5 6z" fill="#FFC4EB"/><path d="M100 84c-3 7-10 7-12 3M100 84c3 7 10 7 12 3" stroke="#FFC4EB" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M58 78l-26-5M59 86l-26 4M142 78l26-5M141 86l26 4" stroke="#502F4C" stroke-width="3" stroke-linecap="round"/>'],
+ 'scam-crisis':['olive','<path d="M80 26V12c0-4 3-6 6-6h28c3 0 6 2 6 6v14" stroke="#502F4C" stroke-width="7" fill="none"/><rect x="36" y="24" width="128" height="82" rx="12" fill="#FFC4EB"/><path d="M52 24h12v82H52zM136 24h12v82h-12z" fill="#502F4C"/><g transform="translate(100 54) scale(1.05)"><path d="M-36-10C-24-17-10-14 0-8 10-14 24-17 36-10 39 6 28 15 17 14 8 14 5 8 0 7-5 8-8 14-17 14-28 15-39 6-36-10z" fill="#361E33"/><path d="M36-6l16-9-4 11 8 7-18 1z" fill="#361E33"/><ellipse cx="-16" cy="-1" rx="9" ry="6.5" fill="#FFF"/><ellipse cx="16" cy="-1" rx="9" ry="6.5" fill="#FFF"/><circle cx="-11" cy="-1" r="4" fill="#361E33"/><circle cx="21" cy="-1" r="4" fill="#361E33"/></g><path d="M86 90l5-5 5 5 5-5 5 5 5-5 5 5" stroke="#502F4C" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 106h16v7H50zM134 106h16v7h-16z" fill="#361E33"/>'],
+ 'the-ex':['blush','<path d="M36 6h128c10 0 16 6 16 16v54c0 10-6 16-16 16h-22l4 22-28-22H36c-10 0-16-6-16-16V22c0-10 6-16 16-16z" fill="#ABC798"/><text x="60" y="44" font-size="28" fill="#502F4C" text-anchor="middle" font-family="Spicy Rice,serif">my ex</text><text x="134" y="42" font-size="22" fill="#A3164A" text-anchor="middle" font-family="Spicy Rice,serif">my ex</text><text x="58" y="78" font-size="20" fill="#A3164A" text-anchor="middle" font-family="Spicy Rice,serif">my ex</text><text x="128" y="80" font-size="30" fill="#502F4C" text-anchor="middle" font-family="Spicy Rice,serif">my ex</text>'],
+ 'second-date':['olive','<rect x="48" y="16" width="104" height="96" rx="10" fill="#FFF"/><path d="M48 40V26c0-6 4-10 10-10h84c6 0 10 4 10 10v14z" fill="#A3164A"/><path d="M74 6v20M126 6v20" stroke="#502F4C" stroke-width="7" stroke-linecap="round"/><text x="82" y="97" font-size="58" fill="#502F4C" text-anchor="middle" font-family="Spicy Rice,serif">2</text><circle cx="126" cy="76" r="19" fill="#FFC4EB"/><circle cx="119" cy="72" r="3" fill="#502F4C"/><circle cx="133" cy="72" r="3" fill="#502F4C"/><path d="M116 83h20M116 80v6M136 80v6" stroke="#502F4C" stroke-width="3" stroke-linecap="round"/>']};
+const WOMEN=['green','blackberry','white'];
+const LIVE=false; // true on the real site: uses the counter in counter/ and hides the draft box and sample tags
+const ENOUGH=100; // answers a card needs before anyone sees a percentage
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+let view='start',answers=[],reveal=false,mode='sample',busy=false;
+
+const label=a=>a?'Been there':'Not me';
+// Counts for one card, or null when the counter can't be reached.
+let totals=null;
+const counts=c=>LIVE?totals?.[c.id]??null:mode==='off'?null:mode==='early'?{yes:7,no:5}:{yes:c.sample*10,no:1000-c.sample*10};
+// Share of other people who gave answer a, or null when there aren't enough yet. Kept off 0 and 100, which would sound like everyone.
+const share=(c,a)=>{const n=counts(c),all=n&&n.yes+n.no;return n&&all>=ENOUGH?Math.min(99,Math.max(1,Math.round((a?n.yes:n.no)/all*100))):null};
+const el=(tag,cls,...kids)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.append(...kids);return e};
+const sampleTag=many=>LIVE?'':el('span','tag',many?'Sample numbers':'Sample number');
+const down=()=>LIVE?!totals:mode==='off';
+const load=()=>{if(LIVE)fetch('/api/quiz').then(r=>r.ok?r.json():null).then(t=>{totals=t},()=>{})};
+// Sends a finished quiz once per browser. If it fails, nothing is counted and the result still shows.
+const send=()=>{if(!LIVE)return;try{if(localStorage.getItem('quiz-counted'))return}catch{return}
+ fetch('/api/quiz',{method:'POST',body:JSON.stringify(Object.fromEntries(CARDS.map((c,i)=>[c.id,answers[i]])))}).then(r=>{if(r.ok)localStorage.setItem('quiz-counted','1')}).catch(()=>{})};
+
+const drawReveal=(c,a,p)=>{const quip=el('p','',a?c.yes:c.no);let said;
+ if(p===null){said=down()?'The counter is taking a nap.':'You’re one of the first.';
+  $('reveal').replaceChildren(el('p','early',said),el('p','',down()?'Your quiz still works. We just can’t compare you right now.':`Once ${ENOUGH} people answer this one, you’ll see how you compare.`),quip)}
+ else{const yes=a?p:100-p,bar=el('div','bar',el('i'),el('i'));bar.setAttribute('aria-hidden','true');bar.children[0].style.width=100-yes+'%';bar.children[1].style.flex='1';
+  said=`${p}% of other people said “${label(a)}” too.`;
+  $('reveal').replaceChildren(el('div','same',el('span','stb-total',p+'%'),el('span','',`of other people said “${label(a)}” too`)),
+   el('div','',bar,el('div','ends',el('span','',`Not me ${100-yes}%`),el('span','',`Been there ${yes}%`))),quip);$('hint').replaceChildren(sampleTag())}
+ return said+' '+quip.textContent};
+
+const drawEnd=()=>{const count=s=>CARDS.filter((c,i)=>c.side===s&&answers[i]).length,them=count('them'),you=count('you'),all=them+you;
+ const [t,l]=all<=2?['Barely burned the toast','Either you’ve been lucky or you’ve been home with a good book. Both count as winning.']:all<=6?['Seen a few things','You’ve got stories. Not enough for a memoir, but plenty for brunch.']:['Wrote the handbook','You could teach this class. Bring a casserole.'];
+ $('title').textContent=t;$('line').textContent=l;$('owes-you').textContent=them;$('you-owe').textContent=you;
+ $('settle').textContent=!all?'Nobody owes anybody. The cleanest books in town.':them>you?'Dating owes you dinner, and it’s not splitting this one.':you>them?'You may owe dating an apology. A small one.':'You’re even. Split it down the middle.';
+ const same=CARDS.map((c,i)=>share(c,answers[i]));
+ $('crowd').replaceChildren(el('h2','h2','You and everybody else'));
+ if(same.some(p=>p===null))$('crowd').append(el('p','',down()?'We can’t reach the counter right now, so there’s nothing to compare. Your result is still yours.':'You got here early, so there’s no crowd to compare you with yet. Come back later and see where you landed.'));
+ else{const agree=same.filter(p=>p>50).length;let rare=-1;same.forEach((p,i)=>{if(CARDS[i].side!=='scam'&&(rare<0||p<same[rare]))rare=i});
+  $('crowd').append(el('p','',`You went with the crowd on ${agree} of ${CARDS.length} cards.`));
+  $('crowd').append(el('p','',same[rare]<50?`Your rarest answer: “${label(answers[rare])}” to “${CARDS[rare].q}” Only ${same[rare]}% said the same.`:'You didn’t have one rare answer. You are the crowd.'));
+  $('crowd').append(el('div','',sampleTag(true)))}
+ $('help').hidden=!CARDS.some((c,i)=>c.side==='scam'&&answers[i]);
+ $('list').replaceChildren(...CARDS.map((c,i)=>el('li','',el('span','',c.q),el('span','',label(answers[i])),...(same[i]===null?[]:[el('span','',same[i]+'% said the same')]))));
+ $('copied').textContent=''};
+
+const draw=()=>{const quiz=view==='quiz';
+ $('start-view').hidden=view!=='start';$('quiz-view').hidden=!quiz;$('end-view').hidden=view!=='end';$('page').classList.toggle('playing',quiz);
+ for(const b of $('modes').children)b.setAttribute('aria-pressed',b.dataset.mode===mode);
+ if(view==='end')return drawEnd();
+ if(!quiz)return;
+ const i=reveal?answers.length-1:answers.length;
+ place(0);$('question').hidden=reveal;$('reveal').hidden=!reveal;$('answers').hidden=reveal;$('onward').hidden=!reveal;
+ $('undo').hidden=!answers.length;$('undo').textContent=reveal?'Change my answer':'Undo last';
+ $('question').textContent=CARDS[i].q;$('count').textContent=$('count-art').textContent=`${i+1} of ${CARDS.length}`;
+ $('art').hidden=reveal;card.classList.toggle('asking',!reveal);$('art').className='art '+ART[CARDS[i].id][0];$('art').firstElementChild.innerHTML=ART[CARDS[i].id][1];$('hint').textContent='';
+ $('next').textContent=answers.length===CARDS.length?'See my result':'Next card';
+ $('woman').src=WOMEN[Math.floor(i*WOMEN.length/CARDS.length)]+'-dress-peek.svg';
+ $('cues').hidden=reveal;$('cues-next').hidden=!reveal;$('cue-next').textContent=answers.length===CARDS.length?'Tap to see your result':'Tap for the next card';
+ fit();
+ $('say').textContent=reveal?drawReveal(CARDS[i],answers[i],share(CARDS[i],answers[i])):''};
+
+// Makes every card as tall as the tallest one, so nothing jumps between cards. Runs again if the width or font changes.
+let fitted='';
+const fit=()=>{const key=card.offsetWidth+document.fonts.status;if(view!=='quiz'||key===fitted)return;fitted=key;
+ const faces=['art','question','cues','reveal','cues-next'],asking=card.classList.contains('asking'),now=faces.map(f=>$(f).hidden),q=$('question').textContent;let tall=0;
+ const show=r=>{faces.forEach((f,i)=>{$(f).hidden=r===(i<3)});card.classList.toggle('asking',!r)},measure=()=>{tall=Math.max(tall,card.offsetHeight)};
+ card.style.minHeight=0;show(false);for(const c of CARDS){$('question').textContent=c.q;measure()}
+ show(true);for(const c of CARDS)for(const a of[true,false])for(const p of[null,50]){drawReveal(c,a,p);measure()}
+ card.style.minHeight=Math.ceil(tall)+'px';$('question').textContent=q;$('hint').textContent='';$('reveal').replaceChildren();
+ faces.forEach((f,i)=>{$(f).hidden=now[i]});card.classList.toggle('asking',asking)};
+
+const card=$('card');
+let startX=null,dx=0;
+const place=(x,how)=>{dx=x;const s=$('card').style;s.transition=how||'none';s.opacity='';s.transform=x?`translateX(${x}px) rotate(${x/40}deg)`:'none';
+ $('cue-no').classList.toggle('on',!reveal&&x<-24);$('cue-yes').classList.toggle('on',!reveal&&x>24)};
+const slide=(right,then)=>{if(busy)return;const done=()=>{busy=false;then();if(!calm.matches)card.animate([{opacity:0},{opacity:1}],140)};if(calm.matches)return done();
+ busy=true;if(right===null){const s=card.style;s.transition='opacity .15s,transform .15s ease-in';s.opacity=0;s.transform='scale(.95)'}
+ else place(right?460:-460,'transform .2s ease-in');setTimeout(done,right===null?160:210)};
+const focus=id=>$(id).focus({preventScroll:true});
+const play=name=>SplitTheBills.sound?.play(name); // only on pages that have the sound switch
+const answer=a=>{if(!busy&&view==='quiz'&&!reveal){play(a?'yes':'no');slide(a,()=>{answers.push(a);reveal=true;draw();focus('next')})}};
+// The results side isn't a choice, so it doesn't swipe: a tap makes it fade away.
+const onward=()=>{if(!busy&&view==='quiz'&&reveal){play(answers.length===CARDS.length?'ding':'card');slide(null,()=>{reveal=false;
+ if(answers.length===CARDS.length){view='end';send();draw();focus('title');scrollTo(0,0)}else{draw();focus('question')}})}};
+const begin=()=>{view='quiz';answers=[];reveal=false;draw();focus('question');scrollTo(0,0)};
+const home=()=>{if(busy)return;view='start';answers=[];reveal=false;draw();scrollTo(0,0)};
+
+// Lets go of the card: far enough or fast enough counts as a swipe, anything less slides back.
+const release=speed=>{if(Math.abs(dx)>70||Math.abs(dx)>25&&Math.abs(speed)>.25&&speed*dx>0)answer(dx>0);else place(0,calm.matches?'none':'transform .15s ease-out')};
+// Fingers: the first few pixels decide. Mostly up or down scrolls the page. Sideways, even at a slant, moves the card and holds the page still.
+const area=document.querySelector('.stb-quiz');let touch=null;
+area.addEventListener('touchstart',e=>{if(e.touches.length>1){if(touch?.way==='card'&&!busy)place(0);touch=null;return}
+ if(e.target.closest('button'))return;const t=e.touches[0];touch={x:t.clientX,y:t.clientY,way:'',late:busy,tap:reveal&&!busy&&card.contains(e.target),trail:[]}},{passive:true});
+area.addEventListener('touchmove',e=>{if(!touch)return;const t=e.touches[0],x=t.clientX-touch.x,y=t.clientY-touch.y;
+ if(!touch.way){if(Math.max(Math.abs(x),Math.abs(y))<6)return;touch.way=Math.abs(x)*1.7>Math.abs(y)?'card':'page'}
+ if(touch.way==='page')return;
+ if(e.cancelable)e.preventDefault();
+ if(busy||reveal)return;
+ if(touch.late){touch.late=false;touch.x=t.clientX;return} // the last card was still leaving when this swipe began
+ place(x);touch.trail.push([e.timeStamp,x]);touch.trail=touch.trail.filter(p=>e.timeStamp-p[0]<100)},{passive:false});
+area.addEventListener('touchend',()=>{const t=touch;touch=null;if(t?.tap&&t.way!=='page')return onward();if(t?.way!=='card'||busy||reveal)return;const[a,b]=[t.trail[0],t.trail.at(-1)];release(a&&b[0]>a[0]?(b[1]-a[1])/(b[0]-a[0]):0)});
+area.addEventListener('touchcancel',()=>{if(touch?.way==='card'&&!busy)place(0);touch=null});
+// Mouse and pen.
+card.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'&&!busy&&e.button===0){startX=e.clientX;card.setPointerCapture(e.pointerId)}});
+card.addEventListener('pointermove',e=>{if(startX!==null&&!reveal)place(e.clientX-startX)});
+card.addEventListener('pointerup',()=>{if(startX===null)return;startX=null;reveal?onward():release(0)});
+card.addEventListener('pointercancel',()=>{if(startX===null)return;startX=null;place(0)});
+addEventListener('resize',fit);document.fonts.addEventListener('loadingdone',fit);
+document.addEventListener('keydown',e=>{if(view!=='quiz'||startX!==null||touch||e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!/^Arrow(Left|Right)$/.test(e.key))return;
+ e.preventDefault();const right=e.key==='ArrowRight';reveal?onward():answer(right)});
+$('go').addEventListener('click',begin);$('again').addEventListener('click',begin);
+$('no').addEventListener('click',()=>answer(false));$('yes').addEventListener('click',()=>answer(true));$('next').addEventListener('click',()=>onward());
+$('undo').addEventListener('click',()=>{if(busy)return;answers.pop();reveal=false;draw();focus('question')});
+for(const a of document.querySelectorAll('a[href="#start"]'))a.addEventListener('click',e=>{e.preventDefault();home()});
+$('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!busy){mode=b.dataset.mode;draw()}});
+$('copy').addEventListener('click',async()=>{const t=`${$('title').textContent}: dating owes me ${$('owes-you').textContent}, and I owe dating ${$('you-owe').textContent}. Your turn: splitthebills.org/quiz`;
+ try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied. It leaves out your answers.'}catch{$('copied').textContent='Your browser blocked copying. Here it is: '+t}});
+
+// Keeps a quiz in progress when a new version of this draft loads.
+document.querySelector('.draft').hidden=LIVE;load();
+const hot=window.claude?.hot;
+hot?.snapshot(()=>({view,answers,reveal,mode}));
+const boot=d=>{if(Array.isArray(d?.answers)&&d.answers.length<=CARDS.length&&(d.view!=='end'||d.answers.length===CARDS.length))({view='start',answers,reveal=false,mode='sample'}=d);draw()};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body></html>

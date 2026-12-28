@@ -1,0 +1,15 @@
+{
+  "name": "quiz",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  // Only the site's own address. The free workers.dev and preview addresses stay off at launch.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "splitthebills.org", "custom_domain": true }],
+  // No request logs.
+  "observability": { "enabled": false },
+  "assets": { "directory": "./site", "run_worker_first": ["/api/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "quiz", "database_id": "YOUR-D1-DATABASE-ID" }],
+  // Accepted on the free plan 2026-12-24.
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }]
+}

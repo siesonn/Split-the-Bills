@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Split the Bills articles</title>
+<meta name="claude:search" content="The articles section of a website about being a single woman paying for a whole life on one income. A list page shows the newest article first, with buttons to pick a topic, and each opens on a reading page with a short version, sections, big numbers and sources. Articles cover why women are single, whether single women are unhappy, and independence. Pink 1950s kitchen look with a housewife leaning on the first card. Also called a blog.">
+<link rel="stylesheet" href="system.css">
+<style>
+@font-face{font-family:"Spicy Rice";src:url(fonts/SpicyRice-Regular.ttf);font-display:swap}
+@font-face{font-family:Sniglet;src:url(fonts/Sniglet-Regular.ttf);font-display:swap}
+:root{color-scheme:light;--pink:#FFC4EB;--blush:#FFE4FA;--olive:#ABC798;--white:#FFF;--blackberry:#502F4C;--blackberry-deep:#361E33;--raspberry:#A3164A;
+--font-display:"Spicy Rice",Rockwell,serif;--font-text:Sniglet,"Trebuchet MS",sans-serif;
+--space-1:8px;--space-2:12px;--space-3:16px;--space-4:24px;--space-5:32px;--space-6:56px;--radius-field:8px;--radius-card:14px}
+*{min-width:0}
+body{margin:0;overflow-x:clip;background:var(--pink)}
+[hidden]{display:none!important}
+p,h1,h2,h3,ul{margin:0}
+.wrap{max-width:1188px;margin:0 auto;padding:var(--space-3) var(--space-4) var(--space-6)}
+.stb-h2{font:400 28px/1.15 var(--font-display);text-wrap:balance}
+.tag{display:inline-block;padding:2px 10px;border:2px dashed var(--blackberry);border-radius:var(--radius-field);font-size:16px;line-height:1.4}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-3);font-size:16px;line-height:1.4}
+
+/* The list */
+.top{display:grid;gap:0 var(--space-6);margin-top:var(--space-4)}
+.intro{display:grid;gap:var(--space-3);align-self:start}
+.stb-wallpaper{min-height:100vh}
+.pick{scroll-margin-top:var(--space-3);display:grid;gap:var(--space-2);margin-top:var(--space-1)}
+.pick .stb-h2{font-size:26px}
+.picks{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.woman{display:block;width:220px;height:auto;margin:var(--space-3) auto 0}
+.cards{display:grid;gap:var(--space-4)}
+.card{position:relative;overflow:hidden;display:grid;align-content:start}
+.card__words{display:grid;gap:var(--space-2);align-content:center;padding:var(--space-4)}
+.card .stb-h2 a{text-decoration:none}
+.card .stb-h2 a::after{content:"";position:absolute;inset:0;border-radius:var(--radius-card)}
+.card .stb-h2 a:hover{text-decoration:underline;text-decoration-thickness:3px}
+.card .stb-h2 a:focus-visible{outline:0}
+.card .stb-h2 a:focus-visible::after{outline:3px solid var(--blackberry);outline-offset:-6px}
+.pic{display:grid;place-items:center;padding:var(--space-3);background:var(--blush)}
+.pic.olive{background:var(--olive)}
+.pic img{display:block;width:100%;max-width:250px;height:auto}
+.card--big .stb-h2{font-size:clamp(30px,3.6vw,40px);line-height:1.1}
+
+/* The reading page */
+.back{margin:var(--space-2) 0 0 calc(-1*var(--space-3))}
+.opener{display:grid;gap:var(--space-4);margin-top:var(--space-1)}
+.opener .pic{border-radius:var(--radius-card)}
+.sheet{margin-top:var(--space-5);padding:var(--space-4)}
+.read{max-width:35em;font-size:19px;line-height:1.65}
+.read>*+*{margin-top:1.1em}
+.read h2{scroll-margin-top:var(--space-4);margin-top:1.7em;font:400 30px/1.15 var(--font-display);text-wrap:balance}
+.read h2:focus,h1:focus{outline:0}
+.read ul{padding-left:22px;display:grid;gap:var(--space-1)}
+.short{background:var(--blush);border-radius:var(--radius-card);padding:var(--space-4)}
+.short h2{margin:0 0 var(--space-2);font-size:26px}
+.pull{padding:var(--space-3) 0;border-block:3px solid var(--blackberry);font:400 clamp(28px,4vw,36px)/1.15 var(--font-display);text-wrap:balance}
+.number{display:grid;gap:var(--space-1) var(--space-4);align-items:center;background:var(--olive);border-radius:var(--radius-card);padding:var(--space-4);line-height:1.5}
+.number b{font:400 58px/1 var(--font-display);white-space:nowrap}
+.sources{border-top:2px solid var(--blackberry);padding-top:var(--space-4);font-size:17px;line-height:1.5}
+.read .sources{margin-top:2.4em}
+.sources h2{margin:0 0 var(--space-2);font-size:26px}
+.sources li{overflow-wrap:anywhere}
+.jump{display:none}
+.bill{display:grid;gap:var(--space-4);margin-top:var(--space-6);align-items:center;justify-items:start}
+.bill img{display:block;height:300px;width:auto;margin:0 auto}
+.bill>div{display:grid;gap:var(--space-3);justify-items:start}
+.more{margin-top:var(--space-6);display:grid;gap:var(--space-4)}
+.more .stb-h2.lone{justify-self:start}
+@media(max-width:480px){.wrap{padding-inline:var(--space-3)}.sheet{padding:var(--space-4) var(--space-3)}.read .short,.number{padding:var(--space-3)}}
+@media(min-width:600px){.number{grid-template-columns:auto 1fr}}
+@media(min-width:700px){
+ .top{grid-template-columns:1fr 250px;align-items:end}
+ .top .intro{padding-bottom:var(--space-5)}
+ .woman{width:250px;margin-top:0}
+ .cards{grid-template-columns:1fr 1fr}
+ .card--big{grid-column:1/-1;grid-template-columns:1fr 1.25fr;align-content:stretch}
+ .card--big .card__words{padding:var(--space-5)}
+ .opener{grid-template-columns:1.5fr 1fr;gap:var(--space-6);align-items:center}
+ .bill{grid-template-columns:auto 1fr;gap:var(--space-6)}
+ .sheet{padding:var(--space-5)}
+}
+@media(min-width:1000px){
+ .card--big .pic img{max-width:340px}
+ .sheet{display:grid;grid-template-columns:230px minmax(0,1fr);gap:var(--space-6);padding:var(--space-6)}
+ .jump{display:block;position:sticky;top:var(--space-4);align-self:start}
+ .jump h2{font:400 26px/1.15 var(--font-display);margin-bottom:var(--space-1)}
+ .jump button{display:block;width:100%;min-height:44px;padding:8px 0;border:0;border-bottom:1px solid var(--pink);background:none;color:inherit;font:400 17px/1.35 var(--font-text);text-align:left;text-decoration:underline;cursor:pointer}
+ .jump button:hover{text-decoration-thickness:3px}
+}
+</style></head>
+<body><div class="stb stb-wallpaper"><div class="wrap">
+<header class="stb-header">
+ <div class="stb-logo"><a href="#articles">Split the Bills</a></div>
+ <nav class="stb-wallpaper__quiet" aria-label="Main"><a href="../calculator/index.html">Singles tax</a><a href="#articles" id="nav-articles" aria-current="page">Articles</a></nav>
+</header>
+
+<main id="list">
+ <div class="top">
+  <div class="intro stb-wallpaper__quiet">
+   <h1 class="stb-headline" tabindex="-1">“So, why are you still single?”</h1>
+   <p class="stb-lead">Everybody asks. Nobody waits for the answer. So here it is anyway, with real research, straight talk and no sugarcoating.</p>
+   <div class="pick" role="group" aria-labelledby="pick-title">
+    <h2 class="stb-h2" id="pick-title">What do you want to read about?</h2>
+    <div class="picks" id="picks"></div>
+   </div>
+  </div>
+  <img class="woman" src="blackberry-dress-peek.svg" alt="">
+ </div>
+ <p class="sr" id="shown" role="status"></p>
+ <div class="cards" id="cards"></div>
+</main>
+
+<main id="article" hidden></main>
+</div></div>
+
+<script src="system.js"></script>
+<script>SplitTheBills.logo(document.querySelector('.stb-logo'));</script>
+<script src="articles.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const CALCULATOR='../calculator/index.html';
+const el=(tag,cls,...kids)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.append(...kids);return e};
+const link=(text,href,cls)=>{const a=el('a',cls||'',text);a.href=href;return a};
+
+// Article text: blank lines split blocks. "## " heading, "> " pulled-out line, "- " list, "# number | words" big number, [words](https://…) link, [words](#slug) link to another article.
+const inline=t=>t.split(/(\[[^\]]+\]\((?:https:\/\/|#)[^)\s]+\))/).map(p=>{const m=p.match(/^\[(.+)\]\((.+)\)$/);return m?link(m[1],m[2]):p});
+const block=b=>{
+ if(b.startsWith('## ')){const h=el('h2','',b.slice(3));h.tabIndex=-1;return h}
+ if(b.startsWith('# ')){const[n,t='']=b.slice(2).split(' | ');return el('div','number',el('b','',n),el('p','',...inline(t)))}
+ if(b.startsWith('> '))return el('p','pull',b.slice(2));
+ if(b.startsWith('- '))return el('ul','',...b.split('\n').map(l=>el('li','',...inline(l.replace(/^- /,'')))));
+ return el('p','',...inline(b.replace(/\n/g,' ')));
+};
+const minutes=a=>Math.max(1,Math.round((a.body+a.short.join(' ')).split(/\s+/).length/220));
+const meta=a=>{const m=el('div','meta',el('span','',a.topic),el('span','',minutes(a)+' min read'));if(a.placeholder)m.append(el('span','tag','Placeholder'));return m};
+const pic=a=>{const i=el('img');i.src='pictures/'+a.picture+'.svg';i.alt='';i.width=320;i.height=240;return el('div','pic '+a.panel,i)};
+const card=(a,big,level)=>{
+ const h=el('h2','stb-h2',link(a.title,'#'+a.slug));
+ if(level===3){const h3=el('h3','stb-h2',...h.childNodes);return el('article','stb-card card',pic(a),el('div','card__words',meta(a),h3))}
+ return el('article','stb-card card'+(big?' card--big':''),pic(a),el('div','card__words',meta(a),h,el('p','',a.summary)));
+};
+
+// Categories come from the articles themselves, so an empty one can never show.
+const ALL='Everything',TOPICS=[ALL,...new Set(ARTICLES.map(a=>a.topic))];
+let topic=ALL;
+const list=()=>{
+ const some=ARTICLES.filter(a=>topic===ALL||a.topic===topic);
+ $('cards').replaceChildren(...some.map((a,i)=>card(a,i===0)));
+ for(const b of $('picks').children)b.setAttribute('aria-pressed',b.textContent===topic);
+ return some.length;
+};
+$('picks').append(...TOPICS.map(t=>{const b=el('button','stb-button stb-button--outline stb-button--small',t);b.type='button';
+ b.addEventListener('click',()=>{topic=t;const n=list();
+  // On a phone the articles sit below the woman, so bring them up where the change can be seen.
+  if($('cards').getBoundingClientRect().top>innerHeight*.6)document.querySelector('.pick').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  $('shown').textContent=`Showing ${n} ${n===1?'article':'articles'}`});return b}));
+list();
+
+const open=a=>{
+ const h1=el('h1','stb-headline',a.title);h1.tabIndex=-1;
+ const back=link('All articles','#articles','stb-button stb-button--text');
+ const opener=el('div','opener',el('div','intro stb-wallpaper__quiet',h1,el('p','stb-lead',a.summary),meta(a)),pic(a));
+ const body=a.body.trim().split(/\n\s*\n/).map(b=>block(b.trim()));
+ const heads=body.filter(e=>e.tagName==='H2');
+ const short=el('section','short',el('h2','','The short version'),el('ul','',...a.short.map(s=>el('li','',s))));
+ const sources=el('section','sources',el('h2','','Where this comes from'),el('ul','',...a.sources.map(s=>el('li','',...inline(s)))));
+ const jump=el('nav','jump',el('h2','','In this article'),...heads.map(h=>{const b=el('button','',h.textContent);b.type='button';
+  b.addEventListener('click',()=>{h.focus({preventScroll:true});h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});return b}));
+ jump.setAttribute('aria-label','In this article');
+ const woman=el('img');woman.src='white-dress-bill.svg';woman.alt='';
+ const bill=el('aside','bill',woman,el('div','',
+  el('div','intro stb-wallpaper__quiet',el('h2','stb-h2','Now see what single costs you'),el('p','stb-lead','Put in your bills and we’ll work out your singles tax. She’s already holding the receipt.')),
+  link('Work out my singles tax',CALCULATOR,'stb-button')));
+ const rest=ARTICLES.filter(x=>x!==a).sort((x,y)=>(y.topic===a.topic)-(x.topic===a.topic)).slice(0,2);
+ const more=el('section','more',el('h2','stb-h2 lone stb-wallpaper__quiet','Keep reading'),el('div','cards',...rest.map(x=>card(x,false,3))));
+ $('article').replaceChildren(el('div','back',back),opener,el('div','stb-card sheet',jump,el('article','read',short,...body,sources)),bill);
+ if(rest.length)$('article').append(more);
+};
+
+let listAt=0,shown=null;
+const route=first=>{
+ const a=ARTICLES.find(x=>'#'+x.slug===location.hash),was=shown;
+ if(!first&&was===(a||null))return a||scrollTo(0,0);
+ shown=a||null;
+ $('list').hidden=!!a;$('article').hidden=!a;
+ if(a)open(a);else $('article').replaceChildren();
+ // On an article, the Articles link leads back to the list, so it marks the section instead of the page.
+ $('nav-articles').setAttribute('aria-current',a?'true':'page');
+ document.title=a?a.title+' | Split the Bills':'Split the Bills articles';
+ if(first)return;
+ if(a){scrollTo(0,0);document.querySelector('#article h1').focus({preventScroll:true})}
+ else{scrollTo(0,listAt);const c=was&&$('cards').querySelector(`a[href="#${was.slug}"]`);(c||document.querySelector('#list h1')).focus({preventScroll:true})}
+};
+document.addEventListener('click',e=>{if(!shown&&e.target.closest('#cards a'))listAt=scrollY},true);
+history.scrollRestoration='manual';
+addEventListener('hashchange',()=>route(false));
+route(true);
+}
+</script>
+</body></html>

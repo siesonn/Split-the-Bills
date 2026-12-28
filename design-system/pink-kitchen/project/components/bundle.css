@@ -1,0 +1,87 @@
+/* Split the Bills components. Every color, size and corner comes from tokens.css. */
+.stb{background:var(--pink);color:var(--blackberry);font:400 18px/1.5 var(--font-text)}
+.stb *,.stb{box-sizing:border-box}
+.stb :focus-visible{outline:3px solid var(--blackberry);outline-offset:3px}
+/* Links that are styled as buttons keep the button's own colors. */
+:where(.stb a:not(.stb-button)){color:inherit}
+:where(.stb a:not(.stb-button)):hover{color:var(--blackberry-deep);text-decoration-thickness:3px}
+.stb-headline{margin:0;font:400 clamp(38px,4.6vw,58px)/1.06 var(--font-display);text-wrap:balance}
+.stb-lead{margin:0;font-size:19px;line-height:1.5;max-width:32em}
+.stb-note{margin:0;font-size:16px;line-height:1.45}
+.stb-card{--stb-page:var(--white);--stb-page-on:var(--blush);background:var(--white);border-radius:var(--radius-card)}
+
+/* Each kind of button sets four values. A page or a state changes the values, never the background or text color directly, so the pair always stays readable. */
+.stb-button{--ground:var(--blackberry);--label:var(--white);--ground-on:var(--blackberry-deep);--edge:var(--blackberry);position:relative;min-height:60px;padding:0 var(--space-4);border:2px solid var(--edge);border-radius:var(--radius-card);background:var(--ground);color:var(--label);font:400 19px/1.2 var(--font-text);text-decoration:none;cursor:pointer}
+a.stb-button{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;padding-block:8px;text-align:center}
+.stb-button--outline{--ground:var(--stb-page,transparent);--label:var(--blackberry);--ground-on:var(--stb-page-on,var(--white))}
+.stb-button--text{--ground:var(--stb-page,transparent);--label:var(--blackberry);--ground-on:var(--ground);--edge:transparent;min-height:44px;padding:0 var(--space-3);font-size:18px;text-decoration:underline}
+.stb-button--small{min-height:48px;padding:0 18px}
+/* Room for the tick on every choice, so nothing shifts when the pick changes. */
+.stb-button[aria-pressed]{padding:0 28px}
+.stb-button[aria-pressed=true]{--ground:var(--blackberry);--label:var(--white);--ground-on:var(--blackberry-deep);--edge:var(--blackberry)}
+.stb-button[aria-pressed=true]::before{content:"";position:absolute;left:13px;top:50%;width:5px;height:10px;margin-top:-7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.stb-button:active{background:var(--ground-on)}
+.stb-button--text:active{text-decoration-thickness:3px}
+/* Only where there is a real pointer: on a phone, hover would stick after a tap. */
+@media (hover:hover){.stb-button:hover{background:var(--ground-on)}.stb-button--text:hover{text-decoration-thickness:3px}}
+
+/* Dimension, like a 1950s print ad: a blackberry outline and a crisp shadow, never a blurry one. Add stb-lift to a box that should stand out or be tapped. It's all shadow, so nothing changes size. */
+.stb{--line:0 0 0 2px var(--blackberry);--lift:var(--line),6px 6px 0 2px var(--blackberry)}
+.stb-lift{box-shadow:var(--lift)}
+/* Buttons sit up from the page and press down. A solid button gets an olive edge, because a dark shadow wouldn't show on it. A picked choice stays down. */
+.stb-button:not(.stb-button--text){box-shadow:3px 3px 0 var(--olive),3px 3px 0 2px var(--blackberry)}
+.stb-button--outline:not([aria-pressed=true]):not(.stb-button--text){box-shadow:3px 3px 0 var(--blackberry)}
+.stb-button.stb-button:not(.stb-button--text):is(:active,[aria-pressed=true]){box-shadow:none;transform:translate(3px,3px)}
+@media (prefers-reduced-motion:no-preference){.stb-button{transition:transform .08s,box-shadow .08s}}
+
+.stb-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 var(--space-4)}
+/* The plain name, for pages that don't show the logo. */
+.stb-header__name{font:400 26px/1.1 var(--font-display)}
+.stb-logo{position:relative;z-index:1;display:flex;align-items:center;gap:6px;height:64px}
+.stb-logo button{height:100%;aspect-ratio:100/106;padding:0;border:0;border-radius:var(--radius-field);background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stb-logo a{display:flex;align-items:center;height:44px;font:400 26px/1.1 var(--font-display);text-decoration:none}
+.stb-logo svg{display:block;height:100%;width:auto}
+.stb-logo a svg{height:36px}
+.stb-logo .fan{transform:scaleY(0)}
+@media (prefers-reduced-motion:no-preference){
+.stb-logo .blink .ball{animation:stb-ball .36s ease-in-out 2}
+.stb-logo .blink .lid{animation:stb-lid .36s ease-in-out 2}
+.stb-logo .blink .flick{animation:stb-flick .36s ease-in-out 2}
+.stb-logo .blink .fan{animation:stb-fan .36s ease-in-out 2}}
+@keyframes stb-ball{0%,100%{transform:none}35%,55%{transform:scaleY(0)}}
+@keyframes stb-lid{0%,100%{transform:none}35%,55%{transform:translateY(4.5px)}}
+@keyframes stb-flick{0%,100%{transform:none}35%,55%{transform:scaleY(-.5)}}
+@keyframes stb-fan{0%,15%,80%,100%{transform:scaleY(0)}35%,55%{transform:none}}
+.stb-header nav{display:flex;gap:var(--space-4);font-size:19px}
+.stb-header nav a{display:flex;align-items:center;min-height:44px}
+.stb-header nav a[aria-current]{text-decoration-thickness:4px}
+
+/* The pattern is blush at 80%, always lighter than the page, so it can only raise the contrast of blackberry text. */
+.stb-wallpaper{--stb-page:var(--pink);background:var(--pink) url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22112%22 height=%22160%22 viewBox=%220 0 112 160%22%3E%3Cg opacity=%22.8%22%3E%3Cpath d=%22M56 0C56 34 112 46 112 80C112 114 56 126 56 160M56 0C56 34 0 46 0 80C0 114 56 126 56 160%22 fill=%22none%22 stroke=%22%23FFE4FA%22 stroke-width=%222.2%22/%3E%3Cg fill=%22%23FFE4FA%22%3E%3Cpath d=%22M56 56Q57.4 75.7 64 80Q57.4 84.3 56 104Q54.6 84.3 48 80Q54.6 75.7 56 56z%22/%3E%3Ccircle cx=%2266.6%22 cy=%2290.6%22 r=%222.6%22/%3E%3Ccircle cx=%2245.4%22 cy=%2290.6%22 r=%222.6%22/%3E%3Ccircle cx=%2245.4%22 cy=%2269.4%22 r=%222.6%22/%3E%3Ccircle cx=%2266.6%22 cy=%2269.4%22 r=%222.6%22/%3E%3Cpath d=%22M0 -24Q1.4 -4.3 8 0Q1.4 4.3 0 24Q-1.4 4.3 -8 0Q-1.4 -4.3 0 -24z%22/%3E%3Cpath d=%22M112 -24Q113.4 -4.3 120 0Q113.4 4.3 112 24Q110.6 4.3 104 0Q110.6 -4.3 112 -24z%22/%3E%3Cpath d=%22M0 136Q1.4 155.7 8 160Q1.4 164.3 0 184Q-1.4 164.3 -8 160Q-1.4 155.7 0 136z%22/%3E%3Cpath d=%22M112 136Q113.4 155.7 120 160Q113.4 164.3 112 184Q110.6 164.3 104 160Q110.6 155.7 112 136z%22/%3E%3Ccircle cx=%2210.6%22 cy=%2210.6%22 r=%222.6%22/%3E%3Ccircle cx=%22-10.6%22 cy=%2210.6%22 r=%222.6%22/%3E%3Ccircle cx=%22-10.6%22 cy=%22-10.6%22 r=%222.6%22/%3E%3Ccircle cx=%2210.6%22 cy=%22-10.6%22 r=%222.6%22/%3E%3Ccircle cx=%22122.6%22 cy=%2210.6%22 r=%222.6%22/%3E%3Ccircle cx=%22101.4%22 cy=%2210.6%22 r=%222.6%22/%3E%3Ccircle cx=%22101.4%22 cy=%22-10.6%22 r=%222.6%22/%3E%3Ccircle cx=%22122.6%22 cy=%22-10.6%22 r=%222.6%22/%3E%3Ccircle cx=%2210.6%22 cy=%22170.6%22 r=%222.6%22/%3E%3Ccircle cx=%22-10.6%22 cy=%22170.6%22 r=%222.6%22/%3E%3Ccircle cx=%22-10.6%22 cy=%22149.4%22 r=%222.6%22/%3E%3Ccircle cx=%2210.6%22 cy=%22149.4%22 r=%222.6%22/%3E%3Ccircle cx=%22122.6%22 cy=%22170.6%22 r=%222.6%22/%3E%3Ccircle cx=%22101.4%22 cy=%22170.6%22 r=%222.6%22/%3E%3Ccircle cx=%22101.4%22 cy=%22149.4%22 r=%222.6%22/%3E%3Ccircle cx=%22122.6%22 cy=%22149.4%22 r=%222.6%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center top/112px 160px}
+.stb-wallpaper__quiet{background:var(--pink);box-shadow:0 0 14px 14px var(--pink)}
+@media (prefers-contrast:more){.stb-wallpaper{background-image:none}}
+
+.stb-quiz{max-width:390px;margin:0 auto}
+.stb-quiz__woman{display:block;width:244px;height:277px;margin:var(--space-3) auto 0}
+.stb-quiz__card{min-height:206px;padding:var(--space-4);display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-3);touch-action:pan-y;cursor:grab;user-select:none}
+.stb-quiz__question{margin:0;font:400 38px/1.08 var(--font-display);text-wrap:balance}
+.stb-quiz__answers{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2);margin-top:var(--space-3)}
+.stb-quiz__undo{min-height:44px;margin-top:var(--space-1);text-align:center}
+.stb-quiz [hidden]{display:none}
+
+.stb-result{padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-2)}
+.stb-result__title{margin:0;font:400 34px/1.1 var(--font-display)}
+.stb-result p{margin:0}
+
+.stb-field{display:grid;grid-template-columns:1fr auto;align-items:center;gap:var(--space-1) var(--space-3)}
+.stb-field label{font-size:19px}
+.stb-field__box{display:flex;align-items:center;gap:var(--space-1);font-size:19px}
+.stb-field input{width:130px;height:50px;padding:0 var(--space-2);border:2px solid var(--blackberry);border-radius:var(--radius-field);background:var(--white);color:inherit;font:inherit}
+.stb-field__error{grid-column:1/-1;margin:0;color:var(--raspberry);font-size:16px;line-height:1.45}
+.stb-field input[aria-invalid=true]{border:3px solid var(--raspberry)}
+
+.stb-split{display:grid;grid-template-columns:1fr 1fr}
+.stb-split>div{padding:var(--space-3) var(--space-4);display:flex;flex-direction:column;justify-content:space-between;background:var(--blush)}
+.stb-split>div+div{background:var(--olive)}
+.stb-amount{font:400 clamp(32px,9vw,44px)/1.15 var(--font-display)}
+.stb-total{font:400 clamp(44px,12vw,58px)/1.1 var(--font-display)}

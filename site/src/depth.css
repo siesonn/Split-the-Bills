@@ -1,0 +1,25 @@
+
+/* Dimension, like a 1950s print ad: a blackberry outline and a crisp shadow, never a blurry one.
+   Only for things that should stand out or be tapped. Reading text, forms and backgrounds stay flat.
+   It's all shadow, so nothing changes size and the quiz's swiping isn't touched. */
+.stb{--line:0 0 0 2px var(--blackberry);--lift:var(--line),6px 6px 0 2px var(--blackberry)}
+.stb :is(.door,.rest nav,.hello,.card,.stb-quiz__card,.owe,.answer,.map-card,.opener .pic,.fold:not(.row)>summary){box-shadow:var(--lift)}
+.stb .billie .bubble{box-shadow:4px 4px 0 var(--blackberry)}
+/* The receipt is cut to shape, so its shadow follows the torn edge, and the line stops where the paper tears. */
+.stb .close>div{filter:drop-shadow(6px 6px 0 var(--blackberry))}
+.stb .receipt{clip-path:inset(0 0 1.5px);box-shadow:inset 2px 0 0 var(--blackberry),inset -2px 0 0 var(--blackberry),inset 0 2px 0 var(--blackberry)}
+/* Buttons sit up from the page and press down. A dark button gets an olive edge, because a dark shadow wouldn't show. A picked choice stays down. */
+.stb .stb-button:not(.stb-button--text){box-shadow:3px 3px 0 var(--olive),3px 3px 0 2px var(--blackberry)}
+.stb .stb-button--outline:not([aria-pressed=true]){box-shadow:3px 3px 0 var(--blackberry)}
+.stb .stb-button:not(.stb-button--text):is(:active,[aria-pressed=true]){box-shadow:none;transform:translate(3px,3px)}
+.stb .fold:not(.row)>summary:active{box-shadow:var(--line);transform:translate(4px,4px)}
+@media(prefers-reduced-motion:no-preference){.stb :is(.stb-button,.card,.fold>summary){transition:transform .08s,box-shadow .08s}}
+@media(hover:hover){.stb .card:hover{box-shadow:var(--line),9px 9px 0 2px var(--blackberry);transform:translate(-3px,-3px)}}
+/* A little more air where a shadow falls between two boxes. */
+.stb .doors{gap:var(--space-4)}
+.stb .fold:not(.row)>summary+*{margin-top:20px}
+/* Green means yes: the choice you picked, and "Been there" on the quiz. Choices that sit straight on the pink page are dark until they're picked. */
+.stb :is(.stb-button[aria-pressed=true],#yes){--ground:var(--olive);--ground-on:var(--olive);--label:var(--blackberry)}
+.stb #yes{box-shadow:3px 3px 0 var(--blackberry)}
+.stb :is(.intro .picks,#answers) .stb-button--outline:not([aria-pressed=true]){--ground:var(--blackberry);--ground-on:var(--blackberry-deep);--label:var(--white)}
+.stb :is(.intro .picks,#answers) .stb-button--outline:not([aria-pressed=true]):not(:active){box-shadow:3px 3px 0 var(--blush),3px 3px 0 2px var(--blackberry)}

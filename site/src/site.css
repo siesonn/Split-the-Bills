@@ -1,0 +1,23 @@
+/* Shared by every page: fonts, the design system's values, the menu and the footer. */
+@font-face{font-family:"Spicy Rice";src:url(fonts/SpicyRice-Regular.ttf);font-display:swap}
+@font-face{font-family:Sniglet;src:url(fonts/Sniglet-Regular.ttf);font-display:swap}
+:root{color-scheme:light;--pink:#FFC4EB;--blush:#FFE4FA;--olive:#ABC798;--white:#FFF;--blackberry:#502F4C;--blackberry-deep:#361E33;--raspberry:#A3164A;
+--font-display:"Spicy Rice",Rockwell,serif;--font-text:Sniglet,"Trebuchet MS",sans-serif;
+--space-1:8px;--space-2:12px;--space-3:16px;--space-4:24px;--space-5:32px;--space-6:56px;--radius-field:8px;--radius-card:14px}
+.skip{position:absolute;left:16px;top:-80px;z-index:9;padding:12px 18px;background:var(--blackberry);color:var(--white)!important;border-radius:var(--radius-card)}
+.skip:focus{top:8px}
+.stb-header nav{flex-wrap:wrap;gap:0 var(--space-4)}
+@media(max-width:380px){.stb-header nav{column-gap:14px;font-size:18px}}
+
+.foot-band{background:var(--blackberry);color:var(--white);font:400 18px/1.5 var(--font-text)}
+.foot-band *{box-sizing:border-box}
+.foot-in{max-width:1188px;margin:0 auto;padding:var(--space-5) var(--space-4);display:grid;gap:var(--space-3) var(--space-6)}
+.foot-in p{margin:0;max-width:30em}
+.foot-in img{display:block;height:56px;width:auto;max-width:100%}
+.foot-in>div{display:grid;gap:var(--space-2);align-content:start}
+.foot-in ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:0 var(--space-5)}
+.foot-band a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
+.foot-band a:hover{text-decoration-thickness:3px}
+.foot-band a:focus-visible{outline:3px solid var(--white);outline-offset:3px}
+@media(max-width:480px){.foot-in{padding-inline:var(--space-3)}}
+@media(min-width:760px){.foot-in{grid-template-columns:1fr auto;padding-block:var(--space-6)}}
